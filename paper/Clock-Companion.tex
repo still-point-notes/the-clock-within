@@ -1,0 +1,684 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.94in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,pict2e,graphicx,xcolor,hyperref}
+\definecolor{ink}{HTML}{17323C}
+\definecolor{pine}{HTML}{006D67}
+\definecolor{rust}{HTML}{A43E1A}
+\hypersetup{colorlinks=true,urlcolor=pine,pdftitle={The clock within | Technical companion},pdfauthor={}}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\setlength\abovedisplayskip{5pt}
+\setlength\belowdisplayskip{5pt}
+\setlength\emergencystretch{1em}
+\pagestyle{myheadings}
+\markright{\color{pine}\sffamily\small THE STILL POINT\quad / \quad THE CLOCK WITHIN\hfill COMPANION\qquad}
+\newcommand{\head}[1]{\par{\color{pine}\sffamily\bfseries\Large #1}\par}
+\newcommand{\lead}[1]{\textcolor{pine}{\textsf{\textbf{#1}}}}
+\newcommand{\R}{\mathbb R}
+\author{}\date{}
+\begin{document}
+\color{ink}
+\newcommand{\stand}[1]{\vfill\par{\color{rust}\hrule}\vspace{3pt}{\small\textbf{Where I was standing, and what I could not see from there.} #1\par}}
+\newcommand{\page}[1]{\newpage\head{#1}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\E}{\mathbb E}
+\newcommand{\A}{\mathcal A}
+\newcommand{\qed}{\hfill$\square$}
+\newcommand{\bits}{\log_2}
+\newcommand{\one}{\mathbf 1}
+
+\renewcommand{\arraystretch}{1.18}
+\renewcommand{\arraystretch}{1.19}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\bvec}{\mathbf b}
+\newcommand{\Lcal}{\mathcal L}
+{\Huge\bfseries The clock within\par}
+{\large Technical companion to the short note\par}
+\vspace{6pt}
+
+A learner lives inside one level of a circulating system. It can read the combined stock of its two poles and the stock in its middle. Some results use a timed trace. Without time stamps the moving arc must supply timing. Old disturbances are still passing when another level joins. Can it tell how long ago that happened?
+
+\lead{The main result.} In the sealed fourfold family, a slowly decaying quantity dates the last empty addition to an interval shorter than \textbf{0.289 ticks}. Page 24 sharpens the preliminary .507 proof on pages 6--9. This holds for every finite number of levels from two up. Older openings can overlap. Even after losing the rapid details, a learner in the newest level can isolate this quantity with bounded error amplification independent of the level count. Pages 6--9 give the hypotheses, construction and noise limits.
+
+\begin{center}
+\includegraphics[width=\linewidth]{Fading.pdf}
+\end{center}
+{\small Six levels, constant total. Left, each mode starts scaled to one. Right, the same estimated slow reading of 0.05 with different errors on the local middle. At the bottom the reading no longer gives a finite upper age. These are calculated bounds. See page 9.}
+
+\lead{A second, more fragile result.} With ideal data, one small internal exchange and a short piece of the learner's own curve can reveal the number of levels, their relative speeds, the input law and the order and timing of all empty insertions after the first level. This needs a known rule for wiring the stages, an observable system and the other conditions on pages 2--5. The exact calculation can be extremely ill-conditioned.
+
+\lead{A boundary.} What answers a random choice is a causal response at the learner's port. Whether that response crossed a particular physical boundary calls for another assumption or another measurement. A known reaction delay helps. See page 10.
+\lead{Later results.} Pages 11--13 cancel the latest age to look one opening further back. Pages 15--17 separate local from global recovery. Pages 18--20 give the blurry-data test, an exact collision and the horizon of a single snapshot. Pages 21--23 address the separate poles and lost evidence. Pages 24--27 give the width, local scale, adaptive test and sources. Pages 28--30 give the minimum level counts and further sources.
+\stand{Worked out after the team's suggestions about irregular clocks, empty births and randomized exchanges. The supplied model inspired these questions. The results concern specified linear systems. No claim about the physical universe or consciousness is needed.}
+
+\page{1 \quad Two local readings can give elapsed time}
+\lead{Worked out.} Let $S=P+Q$ be the combined stock of the two poles, $M$ the middle, $I$ incoming flux, $O$ outgoing flux and $k,g>0$. The supplied local law is
+\[
+ \dot S=I-k(1+g)S+2kM,\qquad \dot M=k(S-2M),\qquad O=kgS.
+\]
+A common, unknown change of pace can stretch or compress the whole record. On an oriented curve in $(S,M)$ the learner can nevertheless read
+\[
+ \boxed{\quad \tau_2-\tau_1=\int_{\rm path}\frac{\dd M}{S-2M},\qquad \tau=kt.\quad}
+\]
+The integrand equals $\dd\tau$ along the actual trajectory. For analytic nonconstant motion the zeros of $S-2M$ are isolated. Take one-sided limits of the integral at those points. Ignore any instantaneous deliberate jumps, which take no time. A stretch with $S=2M$ throughout implies both coordinates are constant. Its duration is invisible. An unknown common gain cancels. Relative gains and zero offsets require calibration.
+
+\lead{A general rule.} If local state $z$ and all the arguments $u$ of one known evolution law are observed, and $\dot z=k f(z,u)$, use
+\[
+ \dd\tau=\frac{f^{\mathsf T}\dd z}{\|f\|^2}
+\]
+where $f\ne0$. The rest of the world may be nonlinear, hidden and responding to the learner. The clock measures the integral of $k$ if $k$ varies. Reconstructing constant relative rates later requires them to be stable in this time. Absolute seconds remain free.
+
+\lead{Where one reading falls short.} With only $M$ visible, take $k=1$ and $M=e^{-at}$. Set $S=(2-a)M$ and $I=[(1+g-a)(2-a)-2]M$. For sufficiently small positive $a$ these are admissible. More generally replace $at$ by a smooth increasing function $h(t)$, set $S=2M+\dot M$ and compute $I$ from the first equation. Small smooth perturbations of the slope preserve positive input. Exactly the same ordered scalar path can now have different internal paces.
+
+\lead{Precision.} Along any monotone leg where $|S-2M|\ge d>0$, an error $e<d$ in the denominator alone changes the time integral by at most $e/(d-e)$ times the true duration. This assumes an accurate numerator increment. Noise in both coordinates needs separate control. A flat or nearly flat signal is a poor clock.
+\stand{This construction uses one known equation within the learner. The team's full-state result for decaying modes has a different premise. Two different paces by themselves provide no universal clock.}
+
+\page{2 \quad A question that leaves the total unchanged}
+\lead{Worked out.} Let $N\ge2$ levels form one directed ring, each feeding the next. All use the same unknown $g$. Measure time in the learner's units, so its own rate is $1$. The learner moves a small amount $e$ from its middle into its poles, changing $(S,M)$ by $(e,-e)$. All stocks remain nonnegative. The switch is isolated, with no other jump or opening nearby. Outside input is unchanged by this exchange, as happens for a feed depending only on total stock.
+
+Define $J_j=(S^{(j)}(0+)-S^{(j)}(0-))/e$ in reconstructed time. The input from the predecessor has no jump in value, so $J_0=1$ and $J_1=-(3+g)$. Thus the exchange measures $g$. Let $T$ be the transform of the local $S$ response per unit exchanged. Then
+\[
+ T(s)=\sum_{j\ge0}J_j s^{-j-1}\qquad(s\text{ sufficiently large}).
+\]
+In matrix form the jumps are $C A^j d$, with $A$ the closed unforced dynamics, $d$ the unit exchange and $C$ the local $S$ row. This follows by differentiating on both sides and cancelling the common inputs. Expanding $C(sI-A)^{-1}d$ proves the series. No second trial from the same starting state is required.
+
+\lead{Read the loop.} Put
+\[
+ D_k(s)=s^2+(g+3)ks+2gk^2,\qquad
+ G_k(s)=\frac{gk(s+2k)}{D_k(s)},\qquad F=\prod_i G_{k_i}.
+\]
+Eliminating $M$ gives $G_k$ for the flow through one level. With the learner's input disconnected, its exchange gives $S$ transform $[(s+2)-2]/D_1=s/D_1$. Each round trip multiplies this response by $F$. Hence
+\[
+ \boxed{T=\frac{s}{D_1(1-F)},\qquad F=1-\frac{s}{D_1T}.}
+\]
+This identity still holds on a busy background. For a finite connected ring, the unforced generator conserves total stock and its positive-time exponential is strictly positive. A zero-total perturbation therefore decays. A feed determined by total stock is identical in the two evolutions.
+\stand{No permanent stock difference survives in the fixed linear ring. A later event that responds to the nudge can change the future permanently. In that case the measured short-time derivatives still refer to the current wiring if the next event occurs strictly later.}
+
+\page{3 \quad Reading the hidden rates}
+\lead{Worked out.} The leading term $F(s)\sim g^N(\prod_i k_i)s^{-N}$ counts the levels. If the learner is the slowest and the other rates are $q,q^2,\ldots,q^{N-1}$, the leading coefficient $A_0$ already gives
+\[
+ q=(A_0/g^N)^{2/[N(N-1)]}.
+\]
+No geometric spacing is needed for the next step.
+
+Let $\alpha<\beta$ be the positive numbers with $\alpha+\beta=g+3$ and $\alpha\beta=2g$. Then $0<\alpha<2<\beta$ since $D_1(-2)=-2$. Write $z=1/s$. Factoring and expanding $\log(1+x)$ gives
+\[
+ [z^m]\log\frac{F(1/z)}{A_0 z^N}
+ =\frac{(-1)^m}{m}(\alpha^m+\beta^m-2^m)\sum_i k_i^m,\qquad m\ge1 .
+\]
+Every factor multiplying a power sum is nonzero. The first $N-1$ power sums and the known product give the monic polynomial with roots $k_i$. Explicitly set $a_0=1$ and use $a_j=-\sum_{m=1}^j a_{j-m}\sum_i k_i^m/j$ through $j=N-1$, then $a_N=(-1)^N A_0/g^N$. This is Newton's identity for the coefficients in descending powers.
+
+\lead{How much data?} The jumps through order $2N-1$ suffice to form these coefficients. The first sign of feedback appears only at order $N$ in the response relative to its disconnected version. In time that difference begins as $A_0 t^N/N!$. A positive delay in an outside responder can protect an exact segment while leaving almost no usable difference above noise.
+
+\lead{What the product forgets.} Every permutation of the same stages gives the same $F$. To place them we will assume a stated wiring rule, for example fastest through slowest and back to fastest with distinct rates. This fixes neighbours, without specifying which stage was added when. If the wiring is unknown the test can be run on candidate orders. Keep all orders consistent with the data.
+
+\lead{A hidden coordinate.} The difference $P-Q$ does not enter either aggregate equation. Its whole history and the split of incoming stock can remain inaccessible even after the aggregate history is known.
+\stand{The result uses a common stage law. With one arbitrary unknown delay distribution per level, the product can be factored in many ways. Pole cancellation does not spoil the power sums here, but it can spoil state recovery.}
+
+\page{4 \quad Peeling the history, newest first}
+\lead{Theorem. Worked out.} Start with one positive level. At separated, unknown instants insert one new empty level in series, leaving every old stock unchanged. Use the same known wiring rule on each surviving set. Assume nonnegative internal transfers, no removals, a fixed known feed location rule and the input law below. Suppose the current ring is observable from local $S$ and that the conditions on pages 2--4 hold. Then ideal local data from just before and after one exchange recover the aggregate insertion history, back to the birth of the second level. The original start time need not be recoverable.
+
+\lead{Recover the current feed.} Stack the pairs in $x$ and put $H=\mathbf1^\mathsf T x$. In learner time suppose
+\[
+ x'=Ax+b u,\qquad u=a+rH,\qquad a,r\ge0,
+\]
+where $b$ injects at the designated $S$ coordinate. The same $a,r$ apply throughout. Because $H'=u$, the feed satisfies $u'=r u$. For $y=Cx$ use
+\[
+ P(s)=\det(sI-A),\quad W(s)=C\operatorname{adj}(sI-A)b,\quad V=P(\partial_\tau)y .
+\]
+Multiplying the differential system by the adjugate gives $V=W(r)u$. For $r>0$, positivity of the resolvent and $P(r)>0$ give $W(r)>0$. At zero the simple stationary mode has positive weight, so $W(0)>0$ as well. If $V=0$ the feed vanishes. Otherwise $r=V'/V$ and $u=V/W(r)$.
+
+\lead{Recover the state.} On the pre-exchange side subtract the known input contributions from each derivative of $y$. What remains is $CA^j x$ for $0\le j<2N$. Require the stacked rows to have rank $2N$. Solve for $x$ and obtain $a=u-rH$. This step and the preceding one use derivatives through $2N+1$. Test rank directly. A sufficient condition is distinct rates and $2k_i\ne\alpha k_j,\beta k_j$ for all $i,j$. Indeed an invisible eigenvector with a zero $S$ must have eigenvalue $-2k_i$ somewhere, or zeros propagate backwards around the ring. The characteristic polynomial $\prod D_k-\prod gk(s+2k)$ excludes all those values under the stated condition.
+
+\lead{Peel.} Integrate the known law backwards. Between openings, strict positivity follows from the connected positive dynamics. At the previous opening exactly one pair is zero. Its $S$ derivative is strictly positive, so further backwards it would be negative. Remove that pair and repeat. Since $P,Q\ge0$, $S=M=0$ means all three are empty. A lone zero is grounds to reject the proposed reconstruction.
+\stand{This is exact identifiability. The method assumes the input law through earlier intervals. A freely varying unrecorded feed or a partial initial fill removes the boundary argument.}
+
+\page{5 \quad The slow quantity that dates an opening}
+\lead{Theorem. Worked out.} Now take $g=1/2$ and $N\ge2$ rates $4^{N-1},\ldots,4,1$ in that order. Measure time in the slowest unit. The newest, slowest level entered empty, all older stock was nonnegative, and no other opening or probe intervenes. First take constant total, with no external feed. Write $p=x/H$ for the stock fractions.
+
+There is a computable row $w$ and a rate $1.4<\lambda<1.5$ such that
+\[
+ w^\mathsf T A=-\lambda w^\mathsf T,\quad
+ .61<w_i<1.24\ \text{on every old coordinate},\quad
+ w_i<0\ \text{on both new coordinates}.
+\]
+The construction and proof are on page 8. Put $B=w^\mathsf T p$ now and let $t$ be the age of the opening. No equilibrium at birth is required. The two new coordinates began at zero, so the initial reading was a weighted average of the old coefficients. Therefore
+\[
+ .61 e^{-\lambda t}\le B\le1.24 e^{-\lambda t},
+ \quad
+ \boxed{\max\{0,\log(.61/B)/\lambda\}\le t\le\log(1.24/B)/\lambda.}
+\]
+The width is at most $\log(1.24/.61)/1.4<0.507$. Actual extrema of $w$ on the old coordinates improve both bounds. The two-sided result comes from positivity, a fixed total and the known empty pair. Older leftovers can redistribute that total but cannot increase it arbitrarily.
+
+\lead{When the team's one-sided argument applies.} If identical positive events of known size one simply add to a fixed exponential mode, $B_1=\sum_i e^{-\lambda_1 t_i}$, the latest age $t_*=\min_i t_i$ obeys $t_*\ge-\log B_1/\lambda_1$. If $B_2$ uses the same event weights with $\lambda_2>\lambda_1$, then
+\[
+ t_*\le\frac{\log(B_1/B_2)}{\lambda_2-\lambda_1}.
+\]
+Indeed $B_2/B_1$ averages $e^{-(\lambda_2-\lambda_1)t_i}$ with positive weights. Unknown event sizes spoil the first bound without a minimum size. The second requires the same weights across the two readings. A growing loop changes its modes at each insertion, so those premises need their own argument.
+\stand{Here $B$ is a projection of the system with its current wiring. Page 9 shows how the learner at the outermost level can extract it locally. The width bound is for an exact reading.}
+
+\page{6 \quad What feeding on itself changes}
+\lead{Worked out.} Assume a single original fastest level with positive total, successive empty levels appended in decreasing rate order, and input $\rho H$ into the fastest pole sum throughout. Here $\rho\ge0$ is constant in final outer-clock units. Let $w,\lambda$ be computed in the final ring. Write $b=\rho/(\lambda+\rho)$. After the latest opening,
+\[
+ B=w^\mathsf T p-b,\qquad B'=-(\lambda+\rho)B.
+\]
+This follows from $p'=Ap+\rho(e_1-p)$ and $w_1=1$. The subtraction matters. The old projection alone is no longer a free decay.
+
+\lead{Why the sign survives prior openings.} Follow a unit of stock entering at the fastest pole, evolving under transport alone. Use the final weights on all currently present levels. Before the last opening, the last existing outlet feeds the first level, bypassing the missing next level. This adds $(1-w_{\rm next,S})$ times its nonnegative flux to the derivative of the weighted sum. Page 8 gives $w_{\rm next,S}\le1$. Empty insertions preserve the sum. Thus a unit of age $u$ contributes at least $e^{-\lambda u}$ at the opening. It also contributes at least $.61$ because all its stock is on old levels. The original stock starts with weight at least one on either original coordinate.
+
+At birth the ages of the stock, as fractions of total, have density $\rho e^{-\rho u}$ up to the original start, with the remaining mass at that start. For $\rho>0$ this is an exponential age capped by the finite past. Removing the cap only lowers the average of the decreasing bound $\max(.61,e^{-\lambda u})$. Integrating at the crossing $u=-\log(.61)/\lambda$ gives
+\[
+ L=(1-b)\,.61^{1+\rho/\lambda}\le B(0)\le 1.24-b=U .
+\]
+At $\rho=0$ use page 6. The age interval is therefore
+\[
+ \boxed{\frac{\log(L/B)}{\lambda+\rho}\le t\le
+ \frac{\log(U/B)}{\lambda+\rho}}
+\]
+with negative lower limits clipped to zero. Its width is still below $0.507$, since $1+.24x\le1.24^x$ for $x=1+\rho/\lambda\ge1$.
+
+\lead{Which memory?} Two normalized states following the same wiring and proportional feed have difference $e^{-\rho t}e^{At}\Delta p(0)$. The transport is a contraction in the sum of absolute values. Through a quadrupling, at most one quarter of the old difference in shares remains, even before allowing for mixing. Absolute differences at equal total need not suffer that extra factor.
+\stand{A large $\rho$ can make the lower signal extremely small. A narrow interval for perfect measurements gives no protection when the measurement error exceeds the signal.}
+
+\page{7 \quad Proof of the spectral bounds}
+\lead{Worked out.} Use $k=4^{N-1},\ldots,1$ and write
+\[
+ f(z)=1-3.5z+z^2,\qquad d(z)=\frac{f(z)}{1-z/2}
+ =1-\frac{2z(3-z)}{2-z}.
+\]
+Eliminating the middle coordinates and multiplying around the ring gives the characteristic polynomial for decay rates, up to a nonzero factor,
+\[
+ P(x)=\prod_k f(x/k)-\prod_k(1-x/(2k)).
+\]
+Multiplying out removes the apparent singularities. A left eigenvector has first pole weight one, middle weight $2k w_{k,S}/(2k-x)$ and next pole weight $d(x/k)w_{k,S}$.
+
+\lead{The slow root.} For $x\in[1.4,1.5]$, only $d(x)$ and $d(x/4)$ are negative. The remaining product is at least
+$1-3.1\sum_{j\ge2}1.5/4^j=.6125$
+since $2(3-z)/(2-z)<3.1$ on $[0,1.5/16]$. The first two factors multiply to less than $.81$ at 1.4 and more than $1.69$ at 1.5. Thus $P$ changes sign. At this root all old pole weights are between $.6125$ and one, and old middle weights are at most $8/(8-1.5)<1.24$. The two newest weights are negative, with magnitudes bounded by $.212$ and $.848$, respectively.
+
+\lead{The remaining roots.} At $2\cdot4^j$ for $0\le j\le N-2$, exactly two $f$ factors are negative, so $P>0$. At $2\cdot4^{N-1}$ only one is negative. At $4^j$ for $1\le j\le N-1$ exactly one $f$ factor is negative and its product with the others dominates the second product in magnitude. Indeed $|d(4)d(1)|=9$, all earlier factors at arguments $\ge16$ have magnitude above one, and the tail, if present, is at least $d(1/4)(1-3.1/12)>1/9$.
+
+Thus there is a root in each $(2\cdot4^{j-1},4^j)$ for $1\le j\le N-1$, one in each $(4^j,2\cdot4^j)$ for $1\le j\le N-2$ and one above $2\cdot4^{N-1}$. With zero and the slow root these exhaust degree $2N$. All roots are simple. Since $P(3)>0$, the faster roots $\beta_j$ in increasing order satisfy $\beta_j>L_j=\max(3,2^j)$, starting at $j=1$.
+
+\lead{Normalization.} Choose the slow right eigenvector $v$ with final middle $-1$. The final pole sum is $-(2-\lambda)$. All older coordinates are positive by the same recursion on outlet fluxes in reverse. They sum to $3-\lambda$ by conservation. Thus $0<w^\mathsf Tv<(1.24+.85)1.6<3.35$.
+\stand{These numerical constants use exactly $g=1/2$ and a fourfold step. They are proved bounds for this family. The roots and weights can be recomputed in other families, where the old weights need not keep the same sign.}
+
+\page{8 \quad A local reading with a uniform noise bound}
+\lead{Worked out.} Assume the current map is known. Read the newest middle over a window with no further switch. Divide by total stock at the start of that window, a single fixed normalization. Time is in that level's units. The record is a sum of $e^{\rho t}$, $e^{-\lambda t}$ and the faster $e^{-\beta_j t}$. The first is constant for a sealed loop. The coefficient of $e^{-\lambda t}$ is $-B/(w^\mathsf Tv)$ by projection, with $B$ at the start of the window.
+
+Let $E_h$ shift a record forward by $h$. Apply the following product and evaluate at zero,
+\[
+ \mathcal P=
+ \frac{1-e^{-\rho} E_1}{1-e^{-(\lambda+\rho)}}
+ \prod_{j=1}^{2N-2}
+ \frac{E_{h_j}-e^{-\beta_j h_j}}{e^{-\lambda h_j}-e^{-\beta_j h_j}},
+ \qquad h_j=\frac{j+2}{2 L_j}.
+\]
+Each factor erases one unwanted exponential and preserves the desired one. Multiply the result by $-w^\mathsf Tv$. The required window is at most $1+\sum h_j=2.75$, regardless of level count.
+
+\lead{Noise.} The sum of absolute filter weights is below 240 for every $N$. The first factor costs at most $2/(1-e^{-1.4})$. Each further factor costs at most
+\[
+ \frac{1+z_j}{e^{-1.5h_j}-z_j},\qquad z_j=e^{-(j+2)/2}.
+\]
+The first eight multiply to less than 80. For $j\ge9$ the logarithm is at most $1.5h_j+4z_j$ by $\log(1+x)\le x$ and $-\log(1-x)\le x/(1-x)$. The sums of $h_j,z_j$ in this tail are below $.024,.011$. These bounds give the claim. The bundle checks the finite inequalities with fractions. Consequently a uniform error $\epsilon$ on the normalized middle gives $|\widehat B-B|\le804\epsilon$. Use the actual weights for a sharper result.
+
+For an error bound $\delta$ on $B$, insert $\widehat B+\delta$ into the lower age formula and $\widehat B-\delta$ into the upper. If the latter is nonpositive, the upper guarantee is lost. For six levels, no feed and $\widehat B=.05$, the calculated conversion factor is about $152.36$. With $10^{-5}$ middle error the interval is about $[1.71,2.04]$. At $.001$ there is no finite upper guarantee from this bound.
+
+\lead{Shorter windows.} Multiply all lags by any fixed positive fraction and adjust every exponential accordingly. The bound remains independent of $N$ since the new tail is still summable, but the cost can grow rapidly as the window shrinks.
+\stand{This bounds errors on the correctly timed record. It does not pay for learning the map, normalizing stock or recovering the clock. Dense sampling can be expensive. On a sealed loop $|M'|/H\le2$, so an additional time error $d$ adds at most $2d$ to the reading error.}
+
+\page{9 \quad A private choice and a delayed reply}
+\lead{Worked out after the team's suggestion.} Before each nudge choose a fresh fair sign $\sigma_i$. Both directions must be feasible at amplitude $e$. At a fixed lag before the next nudge, let $D_i$ be the change from the pre-nudge baseline. Assume
+\[
+ D_i=e\sigma_i h + b_i+\nu_i,\qquad
+ \widehat h=\frac1{ne}\sum_i \sigma_i D_i.
+\]
+The counterfactual background change $|b_i|\le B_0$ can depend on previous signs but must be independent of the current sign conditional on the past. Assume centered conditional sub-Gaussian measurement noise with variance proxy $2s^2$ for the difference, even given the sign and background. Two independent Gaussian readings of standard deviation $s$ suffice.
+
+The conditional exponential moment of $\sigma_i b_i$ is bounded by $\exp(t^2 B_0^2/2)$ using $\cosh x\le e^{x^2/2}$. Multiply by the noise bound, iterate conditional expectations, optimize the exponential tail and take a union bound. To keep errors within $d$ at $m$ predetermined lags with failure probability at most $\alpha$, it suffices that
+\[
+ \boxed{n\ge \frac{2(B_0^2+2s^2)}{e^2 d^2}\log\frac{2m}{\alpha}.}
+\]
+At $e=.01$, $B_0=s=.001$ and $\alpha=.05$, the sufficient counts are
+\[
+ \begin{array}{c|rr}
+ \text{absolute error in response per unit exchange} &1\text{ lag}&100\text{ lags}\\\hline
+ .05&89&200\\
+ .01&2214&4977
+ \end{array}
+\]
+These bounds concern the response at the chosen lags. They do not imply accuracy of high derivatives or an inferred history.
+
+\lead{The boundary of the learner.} A simultaneous shock independent of the sign contributes to the background. A responder adding $e\sigma_i b(t)$ is indistinguishable from a learner with response $h(t)+b(t)$. With a guaranteed outside latency $D>0$, no anticipation and accurate time, lags $0<t<D$ isolate the intrinsic sign response. A fixed finite-dimensional linear system has an analytic impulse response for $t>0$, so exact knowledge there fixes its whole response. That fact has no general stable continuation guarantee.
+
+If internal delay lines are allowed, put a delayed copy $b(t)=\mathbf1_{t\ge D} e^{-(t-D)}$ either inside the learner or in the outside responder. Both records agree at every lag and for every sign. Timing alone then cannot locate the boundary.
+\stand{Randomization identifies a causal contrast under a specified intervention. Sign-dependent timing errors, actuator artifacts and changes in future openings can all enter that contrast. A fixed physical lag must also be expressed in a reliable local clock.}
+
+\page{10 \quad How to see past the latest opening}
+\lead{Worked out after the team's question.} The most recent age can be eliminated exactly. Here take a sealed ring, $N\ge3$, last two insertions at the slow end. All estimates refer to fractions of a fixed total. Let $t$ be the time since the latest opening in current outer units. Let $d$ be the \emph{gap} between the last two openings in the preceding outer units. The age of the penultimate opening now is $d+4t$ in those earlier units.
+
+Write $A_-$ for the preceding generator in its own units and $E$ for appending a zero pair. Write $p$ for the state just after the penultimate opening. It is a probability vector ending in two zeros. Take the two slowest positive rates $\lambda_1,\lambda_2$ in the current ring, with left eigenvectors $w_i$ normalized at the first pole. Define
+\[
+ Z_i=w_i^\mathsf T E\pi,\quad
+ B_i=e^{-\lambda_i t} w_i^\mathsf T E e^{A_-d}p,
+ \qquad A_-\pi=0,\quad \mathbf1^\mathsf T\pi=1.
+\]
+Both old restrictions are strictly positive. Indeed $\lambda_2\in(3,4)$, so the pole recursion through rates $k\ge16$ has only positive multipliers. Both readings can be isolated at the newest middle as on page 9, retaining the desired exponential and erasing the others. For the second reading also erase $\lambda_1$ in place of $\lambda_2$. Compute its own noise cost. The first filter's numerical bound does not apply to the second.
+
+\lead{The cancellation.} In equilibrium just before the latest opening each $B_i$ would indicate exactly the same age. The disagreement is
+\[
+ \boxed{D=\frac{\log(B_2/Z_2)}{\lambda_2}
+            -\frac{\log(B_1/Z_1)}{\lambda_1}.}
+\]
+Substitution cancels $t$ for every $d$ and every allowed $p$. This comparison uses a simultaneous pair of modal amplitudes. It requires no precise date at the latest opening.
+
+\lead{A finite test.} Suppose each measured $\log B_i$ has error at most $\eta_i$. Put $E_* = \eta_1/\lambda_1+\eta_2/\lambda_2$. If $|\widehat D|>E_*$, no sufficiently long preceding gap can fit. If $|\widehat D|<E_*$ and the two open intervals for the common apparent age overlap at a positive time, arbitrarily long gaps fit these two readings. The proof is convergence to $\pi$ and continuity. Equality can require a separate check.
+\stand{An absolute error floor still matters. As $t$ increases the second signal decays faster, so its log error can become very large. The cancellation removes a nuisance parameter, not measurement noise.}
+
+\page{11 \quad Why the older trace survives}
+\lead{Worked out.} Let $\mu$ and $\nu$ be the first and second positive decay rates of the preceding ring. Take its slow right and left eigenvectors $v,w$ as on page 8. Put $c=w^\mathsf T v$ and $a=w^\mathsf T p\in[.61,1.24]$. Every old mode is simple, so uniformly over the permitted $p$,
+\[
+ w_i^\mathsf T E e^{A_-d}p=Z_i+K_i a e^{-\mu d}+O(e^{-\nu d}),
+ \qquad K_i=w_i^\mathsf T E v/c.
+\]
+The two leading corrections cannot cancel in $D$. To prove this, let $b^\mathsf T$ read the old last outlet flux in the \emph{new} clock, so $b^\mathsf T x=4g S_{\rm old\ last}$. Closing through the new stage instead of directly back to the first changes a single connection,
+\[
+ A E=4 E A_-+(e_{\rm new}-e_{\rm first})b^\mathsf T .
+\]
+Multiply by $w_i^\mathsf T$ on the left and first $\pi$, then $v$, on the right. With $J=b^\mathsf T\pi>0$ this gives
+\[
+ \frac{K_i}{\lambda_i Z_i}=\frac{b^\mathsf T v}{cJ(\lambda_i-4\mu)}.
+\]
+Here $b^\mathsf T v<0$ and $\lambda_1<\lambda_2<4<4\mu$. Thus $L=K_2/(\lambda_2 Z_2)-K_1/(\lambda_1 Z_1)>0$ and
+\[
+ \boxed{D=L a e^{-\mu d}+O(e^{-\min(2\mu,\nu)d}).}
+\]
+Among long-gap candidates, the clean asymptotic window from this contrast has width at most $\log(a_{\max}/a_{\min})/\mu+o(1)$, using extrema of $w$ on the coordinates already present. This recovers the original slow-clock width to leading order. No global monotonicity at small gaps is assumed.
+
+\lead{The price of uncertainty.} With just $B_1$, uncertainty $h$ in the latest age creates log error $\lambda_1 h$ in the inferred birth amplitude. With the contrast, use $E_*$ instead. The leading trace reaches an error scale $e$ at
+\[
+ d=\mu^{-1}\log(1/e)+O(1),\qquad e\downarrow0.
+\]
+In particular, each additional decimal place buys about $\log(10)/1.485\simeq1.55$ old clock units at large level count.
+\stand{The latest opening starts empty. If one or more stores arrive filled, the change to the state is a new unknown vector and can imitate part of the older signal.}
+
+\page{12 \quad A numerical threshold and the next join}
+\lead{Calculated, illustrative.} Four levels start at equilibrium. Append the fifth empty, wait $d$ in its clock, append the sixth empty and observe after $t=.4$ in the sixth clock. The solver assessing the two readings need not know $t$. The table reports the common absolute log-amplitude error $\eta_*=|D|/(1/\lambda_1+1/\lambda_2)$ at which the two apparent-age intervals touch. Use the measured contrast for an actual decision.
+\[
+\begin{array}{c|cc|c|c}
+ d&B_1&B_2& D &100\eta_*\\\hline
+ .5&.45885&.14282&.034616&3.645\\
+ 1&.43688&.12002&.019605&2.064\\
+ 2&.42390&.10576&.004975&.524\\
+ 3&.42117&.10268&.001158&.122\\
+ 4&.42056&.10198&.000264&.0278\\
+ 5&.42042&.10183&.000060&.00631
+\end{array}
+\]
+At $\eta=.001$ around the printed experiment's unrounded amplitudes, a three-tick gap has a finite upper guarantee. At four ticks the data admit arbitrarily old gaps. These budgets apply to extracted modes. They do not describe raw sensor accuracy. A guarantee against \emph{every} noise realization needs the true contrast above twice the error budget.
+
+\lead{A computable upper age.} In the preceding eigenbasis let $v_j,u_j$ be right and dual left vectors with $u_j^\mathsf T v_k=\delta_{jk}$. Sum over decaying modes only and let $C_i=\sum_j |w_i^\mathsf T E v_j|\max_{l\ {\rm old}}|u_{j,l}|/Z_i$, excluding the last empty pair in the maximum. Then the relative deviation from $Z_i$ before the newest decay is at most $C_i e^{-\mu d}$. Using $|\log(1+x)|\le2|x|$ for $|x|\le1/2$ gives, with $D_0=|\widehat D|-E_*>0$,
+\[
+ d\le\frac1\mu\max\!\left\{\log(2\max_i C_i),\ \log\frac{2\sum_i C_i/\lambda_i}{D_0}\right\}.
+\]
+A tighter calculation propagates all corners of the permitted old simplex forward for proposed gaps. Intersect their convex hull with the measurement box. For fixed gaps, linear feasibility is exact if arbitrary old states are allowed. A specified birth history can restrict that simplex further.
+
+\lead{Going deeper.} Each later transport and empty insertion contracts or preserves the sum of absolute differences. At equal initial total and identical feeds, no later observation can guarantee recovery of arbitrarily tiny differences under a fixed noise floor. For repeated proportional growth, the normalized difference contracts by at least the additional dilution factor on page 7. There is no universal threshold in growth speed alone.
+\stand{For a chosen family of histories and a specified resolution, two records can be separated under worst-case error $\epsilon$ exactly when their distance exceeds $2\epsilon$ in the measurement norm. This makes a resolution-dependent test possible.}
+
+\page{13 \quad How the calculations were challenged}
+\lead{Run. Local histories.} Seed 47351, 60 synthetic records. Two to six levels, $g$ in $\{.5,1,1.3\}$, clock steps 2.5 and 4. The original fastest is the learner and receives the feed. Other levels join empty in shuffled order at their sorted positions. Each gap is .06 to .40 fastest ticks. Inputs are zero, constant .14 or proportional at .19. Each trial transfers one ninth of the learner's middle. Input to the solver consists of order-14 Taylor data for local $S,M$ against two independently warped chart coordinates. No times or rates are passed. This is derivative data, far richer than finite samples.
+
+An indexing error aborted the first run. The repaired version returned 59 correct histories. On case 49, counting from zero, a rate near $9\times10^{-51}$ made the program misclassify a constant input. A first fix reused a differentiated value and failed all 40 driven cases. Keeping the original input and estimating $a=u-rH$ corrected both faults. On the same 60 cases the final code got every order, rate, input and gap within $10^{-12}$ at 110 decimal digits. This is development data.
+
+\lead{Run. Age and random direction.} Seed 82934, 600 overlapping histories of two to seven levels, proportional rates $0,.1,.5,1,3$ in the final clock. The original conservative interval covered all 600. This run used the .507 bound, including proportional feeds. Largest projection discrepancy $2.0\times10^{-13}$ or less. No sensor noise was added. Seed 8519, 10,000 trials of 89 randomized probes, prior sign as background and Gaussian errors as on page 10. The true response was .35. There were 56 misses beyond .05. Adding a sign-matched .10 shifted the mean to .44992 and produced 9,978 misses. This last check uses synthetic contrasts.
+
+\lead{The lateness law.} In local units $u'=\log u-vu$ near $u=e$, put $x=e-u$ and $v=1/e+q\tau$. Then $x'=e q\tau+x^2/(2e^2)-q\tau x+O(x^3)$. The usual slow saddle-node passage along the attracting branch gives leading load overshoot $w\sim2.3381(2e)^{1/3}q^{2/3}$. Inverting estimates the local ramp slope. It cannot identify an arbitrary growth history. In the proposed load law, $\dd v/\dd\tau=(I-O)/(C_0 s k)$ measures net local flux. Initial conditions, a changing ramp and the later zero crossing all matter.
+
+\lead{Related literature.} \href{https://doi.org/10.1137/130937913}{Linear systems from one trajectory}, \href{https://doi.org/10.1137/18M1204826}{compartmental identifiability}, \href{https://www.cis.jhu.edu/~rvidal/publications/hscc03.pdf}{hybrid observability}, \href{https://academic.oup.com/imamci/article/36/4/1199/5048243}{exponential moment methods} and \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC6836434/}{delayed saddle-node passage} are established areas. No priority claim is made.
+\stand{One person proposed the model and directed the research. It led to the pendulum, whip and pin. The Claude team supplied loop equations and challenges. This AI assistant derived the arguments and made the synthetic records and solver. Independent puzzles and review are needed. Original material offered under CC0 1.0.}
+
+\page{14 \quad One fading reading for each gap}
+\lead{Theorem. Worked out.} Start from a known one-level equilibrium of unit mass. Append $m$ empty slower levels in sequence, with no feed, $g=1/2$ and a fourfold step. Each unknown is the positive time in that stage count before the next birth or the final reading, in the then slowest clock. Choose \emph{any} $m$ distinct nonconstant modal amplitudes of the final aggregate ring. Their map from these $m$ gaps has nonsingular Jacobian outside a set of measure zero. This gives local recovery. Fewer than $m$ smooth readings cannot have full differential rank.
+
+\lead{The proof.} At a join let $\mu_j$ be all old nonzero rates, $v_j$ right eigenvectors and $a_j$ their amplitudes just before insertion. Continue to use $Z_i,J,b,E$ from pages 11--12, now for any chosen new nonzero rates $\lambda_i$. The new amplitudes after a wait $t$ are
+\[
+ B_i=e^{-\lambda_i t}\Big(Z_i+\sum_j H_{ij}a_j\Big),\qquad
+ H_{ij}=\lambda_i Z_i\frac{b^\mathsf T v_j/J}{\lambda_i-4\mu_j}.
+\]
+The identity follows from the same one-connection calculation. All factors are well defined and nonzero. No rate $2k$ is an eigenvalue by the polynomial on page 8, so eigenvectors have nonzero pole entries by propagation. A shared rate would require the new stage to have $G_1(-\lambda)=1$, forcing $\lambda=0$ or $3$. The scaled old positive rates exceed $5.6$ for two or more old levels. The single old level has rate 3 before scaling. Also $Z_i\ne0$ because a new pole weight of one would again require $G_1(-\lambda_i)=1$, impossible at a positive root here.
+
+For one gap the claim follows from $B_i=Z_i e^{-\lambda_i t}$. Induct. Call the preceding wait $d$. Each old amplitude and each entry in its row of the old gap Jacobian contains a factor $e^{-\mu_j d}$. Choose the earlier waits so the minor for the slowest $m-1$ old modes is nonzero by induction. Expand the new Jacobian determinant by minors after removing the row factors $e^{-\lambda_i t}$. As $d$ increases, its unique slowest term uses those $m-1$ rows and the new time column $(-\lambda_i Z_i)_i$. All other terms decay faster.
+
+After removing nonzero row and column factors the remaining determinant has columns $1$ and $1/(\lambda_i-4\mu_j)$ for those $m-1$ old rates. A vanishing combination would give a polynomial of degree at most $m-1$ with $m$ distinct roots on clearing denominators. Its residues and constant must all vanish. Hence the analytic determinant is not identically zero. The zero set of a nontrivial real analytic function has measure zero. \qed
+\stand{The previous state is generated by these gaps from a specified beginning. An arbitrary extra hidden initial state changes the dimension. Nonzero determinants can be far too small for a real measurement.}
+
+\page{15 \quad Global recovery and the job of the middle}
+\lead{Worked out after the counting suggestion.} The one-store case already has global recovery under empty insertion. With $m$ additions, positive transfer rates, known cyclic wiring, unit mass and one store per level, the final state has $m$ free coordinates. All its nonconstant modal coordinates determine it when the generator is diagonalizable. Complex pairs count as two real coordinates. Even if the spectral basis fails, a timed record of any one stock in a known one-way cycle recovers successive upstream stocks by $x_{i-1}=(\dot x_i+k_i x_i)/k_{i-1}$.
+
+Run the full state backwards until the first zero. Immediately after any insertion every stock is positive, and at insertion exactly one is zero. This determines both that gap and the inserted site. Delete the site and undo the wiring. Induction gives the whole history. An arbitrary number of such births cannot create a distant twin. This assumes distinct event times and no other resets. A dimension count for generic maps is unnecessary.
+
+\lead{An exact distant twin when a rule changes.} Let rates be 4 and 1, with total one. At the second level's arrival transfer $p$ from the first into it. Its later stock is
+\[
+ x(t)=\tfrac45+(p-\tfrac45)e^{-5t}.
+\]
+An empty arrival observed at $t=(\log4)/5$ and a half-equilibrium arrival $p=2/5$ observed at $t=(\log2)/5$ both give $x=3/5$. All future observations coincide. For an arbitrary extra wait $h>0$, replace an empty arrival by $p=(4/5)(1-e^{-5h})$ and shorten the wait by $h$. Their ages can be as far apart as desired.
+
+\lead{What the middle buys.} Give each new level an empty $M$ and let its pole sum $S$ arrive with unknown stock $p\ge0$ taken from a known donor. Require all old stocks to remain positive and specify a reversible transfer rule. At the first backward boundary $M=0$. Read $p=S$ there, put it back in the donor, remove the pair and repeat. For $p>0$ the crossing is transverse since $M'=kp$. For $p=0$ it is $S$ that has a strictly positive first derivative. This separates the two histories in the enlarged class. The original level's initial split can also be recovered at the first join.
+
+\lead{The exact limit.} If both coordinates can arrive arbitrarily filled, an earlier state evolved a little after insertion can itself be declared the birth state. With a free seed and compatible transfer rule there is a continuum of histories. Under the empty-both rule, one zero without the other rejects the proposed birth. Two zeros together establish consistency, not exclusivity against every possible reset mechanism.
+\stand{The middle supplies a second boundary condition. Positivity and the reset rule give global uniqueness. The learner needs access to the aggregate state or a means of reconstructing it. The order of physical sites must be specified or identifiable.}
+
+\page{16 \quad Choosing which notes to hear}
+\lead{Calculated.} For a measured pair $(B_i,B_j)$ define the absolute tolerance for admitting a fully relaxed predecessor by
+\[
+ d_{ij}=\inf_{t\ge0}\max_{l\in\{i,j\}} |B_l-Z_l e^{-\lambda_l t}|.
+\]
+Compare amplitudes on a stated scale. In this example each left vector has maximum absolute entry one. If the instruments have unequal error budgets, divide each difference by its own budget first. The largest resulting margin gives the best pair for this particular rejection question. With simultaneous valid error bars, choosing a pair after seeing the data is legitimate.
+
+Take three levels at equilibrium, append the fourth, wait .25 in its clock, then append the fifth. Among 36 pairs the following two cover the maxima at the listed ages, including ties. The slow rates used are $1.4841,3.6134,4.7145$. The value 1.5 would be a comparison filter, not a natural decay rate of this five-level aggregate generator.
+\[
+ \begin{array}{c|rr}
+ \text{age of fifth}& (1.4841,3.6134)&(1.4841,4.7145)\\\hline
+ .10&.05624&.13377\\
+ .40&.01362&.02480\\
+ .80&.00425&.00479\\
+ 1.00&.00225&.00196\\
+ 2.00&.0000711&.0000185
+ \end{array}
+\]
+The crossover relies on absolute precision. With fixed log errors the contrast on page 11 cancels the age, so this reason to change pairs disappears. Noise after extracting modes is often unequal.
+
+\lead{Can the learner retune itself?} Yes, with a limitation. Suppose the learner reads $y=Cx$ and can modify its dynamics by adding an arbitrary known term $u(t,y_{[0,t]})$ to $x'=Ax$. This includes changing coefficients multiplying its own observed stocks. Two initial states that give equal output under every unmodified future time have difference $z$ satisfying $Ce^{At}z=0$. Their feedback terms stay identical, so the difference $e^{At}z$ still gives identical output by uniqueness. Conversely equal controlled outputs force the same difference equation. The invisible subspace is unchanged.
+
+Changing the gain or decay can still improve noisy measurements. A memory driven by a small signal, $z'=-a z+h(t)$, retains more of a positive pulse at a later readout for smaller $a$. This helps against a fixed final readout error. To reveal an exactly invisible state the learner needs a new coupling to something outside the old observation, or a new measurement.
+\stand{Choosing a useful pair, changing local feedback and gaining a new sensory channel have different effects. The numerical pair ranking is for this setup and criterion only.}
+
+
+\page{17 \quad Blurry records and the cost of a second look}
+\lead{Run.} Five levels, $g=1/2$, newest clock units, total stock one. Start with three at equilibrium. Append the fourth empty and wait .25 in its clock. Append the fifth, either empty or with pole stock .2 transferred proportionally from all previous stocks. The learner records only $(S,M)$ at 25 times from the unknown age to 1.2 ticks later in steps of .05. The time intervals are assumed accurate. A fixed vector of 50 independent uniform draws from $[-1,1]$ (seed 44612) is multiplied by the specified error bound. It is reused for a controlled comparison.
+
+\lead{The inference.} The solver knows the current generator $A$ and total, but allows an arbitrary initial distribution on the old stocks. For each proposed age $t$, stack the local observations of $e^{A(t+h)}$ across the sample offsets $h$ into $H(t)$. With recorded vector $y$, solve
+\[
+ d(t)=\min_{z\ge0,\ \mathbf1^\mathsf T z=1}\|H(t)z-y\|_\infty
+\]
+using only permitted birth coordinates. Keeping only the old columns enforces an empty arrival. Allowing the new $S$ column as well leaves its preload unknown. The new $M$ column is always excluded.
+
+\begin{center}
+\small
+\begin{tabular}{c|cc|c}
+ True age & Empty, specified & Empty, preload unknown & Stock .2, preload unknown\\\hline
+ .10&[.080,.127]&[.012,.127]&[.092,.110]\\
+ .40&[.363,.438]&[.241,.438]&[.363,.411]\\
+ 1.00&[.952,1.082]&[.744,1.082]&[.876,1.153]
+\end{tabular}
+\end{center}
+These are outward rounded numerical enclosures at component error .001. Requiring an empty arrival rejected all three .2-preload records in this example. At age .40 and known empty start, errors .0001 and .01 gave $[.382,.415]$ and $[.332,.496]$. The entire log includes the other settings. The intervals can include gaps. They are not confidence intervals or a population estimate.
+
+\lead{Numerical safeguards.} For each time interval, a separating linear combination of the readings is bounded across the interval by derivatives of the exponential curves. Unresolved short intervals are retained. All ages after five are checked together by comparing every column at five with equilibrium. Later columns are convex combinations of those columns. The script uses floating point and a linear programming solver. Only the next page's crossing uses rational certification.
+\stand{Time, gain, total and the current map are calibrated here. A solver estimating them from the same blurry points would face additional error. This is one noise vector chosen before fitting.}
+
+\page{18 \quad Identical local stocks at different ages}
+\lead{Worked out and certified by integer arithmetic.} Use the preparations of the previous page. An empty arrival and a .2 arrival give \emph{exactly the same} two local stocks at ages in the following boxes. Each age is within $10^{-10}$ of the displayed centre.
+\[
+ \begin{array}{c|cc}
+ &\text{age}&\text{pole slope at the crossing, approximately}\\\hline
+ \text{empty}&0.52874249468334&0.398635\\
+ \text{stocked}&0.33320556822996&0.346474
+ \end{array}
+\]
+The common point is near $(.301999813,.060852755)$. Thus one perfect local snapshot cannot always tell the two preparations apart. This does not contradict the full-state theorem. Most of the stocks are hidden here.
+
+\lead{Proof with a reproducible certificate.} Write $f(a,b)$ for the difference of the two projected states, $c$ for the displayed pair of central ages, and put
+\[
+ R=\begin{pmatrix}19.17&-36.84\\19.17&-42.39\end{pmatrix}.
+\]
+On the closed maximum-norm box of radius $h=10^{-10}$, apply $u\mapsto u-Rf(u)$. The included \texttt{twin.py} checks $\|Rf(c)\|_\infty<10^{-13}$ and $\|I-R Df\|_\infty<.015$ on the box. This maps the box inside itself and contracts. Its fixed point is a zero since $R$ is invertible.
+
+For details, with $L$ twice the fastest rate, $I+A/L$ is column stochastic. Expand $e^{At}$ as the Poisson mixture of its powers with mean $Lt$. Normalize terms through 900 to sum to one. The sum-norm error is at most twice the omitted weight, bounded by the first omitted weight divided by $1-Lt/902$ relative to the retained sum. The code checks $10^{-28}$ per propagation and allows extra error for derivatives. The centre derivative bound extends to the box by adding $2\|R\|_\infty 1024^2 h$, since $\|A\|_1\le1024$.
+
+\lead{When to look again.} With the same two histories, the maximum coordinate separation after a further .05 tick exceeds .002127. After .25 tick it exceeds .004855. Errors up to .001 on each coordinate therefore permit a guaranteed distinction between these two candidates already at .05, with accurate timing. No universal waiting time for other candidates follows.
+\stand{The certificate includes the graph and both preparations. The comparison uses absolute errors on calibrated stocks. The local pole slopes differ even though the middle slopes agree at the crossing.}
+
+\page{19 \quad When memory of birth runs out}
+\lead{Worked out.} Write $r=M/S$ and use the newest clock. For empty arrival with positive incoming flux $J$ at birth, $S=Jt+O(t^2)$ and $M=Jt^2/2+O(t^3)$. For fixed positive preload $p$, $S=p+O(t)$ and $M=pt+O(t^2)$. Thus $r$ is initially $t/2$ or $t$, respectively. The second expansion is not uniform down to $p=0$.
+
+\lead{Calculated.} For the two preparations on page 18, $r=.01$ occurs at ages .020909 and .010116, a factor of 2.067. The respective pole sums are .009517 and .200518. If these are the two exact candidates, a calibrated $S$ reading with absolute error below .09550 separates them. This is half the separation. With no lower bound on preload, there is no positive error threshold that separates every nonzero preload from zero.
+
+\lead{A one-sided test without knowing the incoming history.} Here $S'\le2$ by positivity and unit total. At age $t$ after a fully empty arrival $S\le2t$. Going back $u\le S/2$, the pole sum was at least $S-2u$. Hence
+\[
+ M\ge\int_0^{S/2} e^{-2u}(S-2u)\,\dd u=\frac{S-1+e^{-S}}2=:\phi(S).
+\]
+Reject an empty birth if $\tilde M+\epsilon<\phi(\max(0,\tilde S-\epsilon))$. For the .2 case at $r=.01$, even the worst measurement within .00339 of each true coordinate passes this rejection test. This stronger comparison allows every permitted old state.
+
+\lead{A horizon with an unknown common gain.} A settled local pair lies on $(s,s/2)$ for some $s>0$. Its minimum maximum-coordinate distance from a positive snapshot is
+\[
+ \boxed{d_\infty=|S-2M|/3=|M'|/3}
+\]
+in the newest clock and the same readout units. The minimizing $s$ is $2(S+M)/3$. If this distance for the measured pair exceeds the error budget, arbitrarily old ages are excluded. If strictly smaller, arbitrarily old ages fit by convergence. For ratio-only error use $|r-1/2|$ instead. A reading at the line can also occur during motion.
+
+At component budgets .01, .001 and .0001, the ideal empty trace in this example last meets the distance threshold near 2.197, 3.761 and 5.313 ticks, respectively. For the stocked trace the values are 2.019, 3.586 and 5.138. These are numerical crossings for error boxes centred on the clean readings. Use twice the budget to separate the clean possibilities under all admissible errors.
+\stand{The first test uses a normalized total. The horizon deliberately allows unknown gain. At one instant the very difference that powers the local clock also measures distance from the settled line.}
+
+\page{20 \quad Reading the poles separately}
+\lead{Worked out after Neon's independent note.} With the stated 70/30 division of ongoing input, put $D=P-Q$. In newest-clock units
+\[
+ D'=.4 I-1.5D,\qquad (.4S-D)'=.8M-1.5(.4S-D).
+\]
+The aggregate dynamics never see $D$. An empty birth with positive incoming flux has $D/S=.4-O(t^2)$, explaining the loss of sensitivity near zero in the ratio. A ratio that cancels common gain can amplify absolute measurement error when its denominator is small. The sharpest choice depends on the initial-state class and the error criterion.
+
+\lead{The local crossing, now with a third reading.} In the example on page 19, $D$ is approximately .11310087 at the empty arrival's observation and .11382484 in the stocked history with 70/30 preload. The difference is .000724, or about .000362 per pole. This resolves the pair exactly but fails to give a guarantee at .001 per pole. With load fraction $f$ going into $P$, the extra term over a balanced preload at age $t$ is $.2(2f-1)e^{-1.5t}$. The unique fraction restoring the crossing lies between .6970 and .6971. The rational check uses the same exponential bounds as page 19 and $|D'|\le2.3$ to cover the age box. Future splits remain 70/30.
+
+\lead{How long can local agreement last?} For two different aggregate states of equal total on the same sealed $N$-level map, with local $S,M$ matching now, the first difference in $S$ can occur as late as derivative $2N-3$, but no later. Indeed the $2N-1$ nonconstant modes are distinct. If $c_j$ are their signed local $S$ amplitudes, equal derivatives through order $r$ give the moment rows $1,\lambda_j,\ldots,\lambda_j^r$. Equality of $M$ adds the row $1/(2-\lambda_j)$. Multiplication by $2-\lambda_j$ turns these into a polynomial basis through degree $r+1$. Thus $r=2N-3$ forces equality of all aggregate coordinates, while $r=2N-4$ leaves a direction. Small multiples around a positive state are admissible. This sharp count is for arbitrary aggregate states. A restricted sequence of births may prevent the worst case.
+
+If inflows agree through order $j-1$ and first differ at derivative $j$, the leading differences in $S,M$ are $\Delta I^{(j)}t^{j+1}/(j+1)!$ and $\Delta I^{(j)}t^{j+2}/(j+2)!$ in these units. The first-order wait estimate for page 19 at .001 error is $.002/.05216\simeq .0383$. Curvature matters. The certified sufficient wait is .05.
+\stand{The global backwards proof applies to all three nonnegative stores in each level under the known split rule. Eigenvalues need not be real for the boundary argument. A pole difference hidden at another station remains invisible locally.}
+
+\page{21 \quad Three ways a past can be lost or found}
+\lead{Worked out.} Compare two known histories. Fix the sensors, common continuation and a componentwise error cap $e$. Let $d(t)$ be the largest absolute difference between their noiseless readings at time $t$. Let $d_* = \sup_{t\ge0} d(t)$.
+\[
+\begin{array}{r|l}
+ d(0)>2e & \text{distinguishable now}\\
+ d(0)\le2e<d_* & \text{distinguishable by waiting}\\
+ d_*\le2e & \text{no guaranteed distinction}
+\end{array}
+\]
+This is exact. In the third case the midpoint of the two traces is a valid observation in both worlds. In the other cases one separated interval suffices. Include the whole joint observation when several sensors are available.
+
+\lead{A sufficient certificate from one state.} In a positive linear mass-preserving system the propagator is column stochastic. For equal total, $\Delta=x_1-x_2$ has equal positive and negative mass. Every individual store and every sum of a subset of stores differs by at most $\|\Delta\|_1/2$, which cannot increase. The same linear redistribution, additive nudges feasible in both worlds, and insertion of the same empty levels preserve the bound. An adaptive learner can be given common midpoint readings and will keep making the same choices. This proof requires the two continuations to share the same transport and event rules. Nonnegative flow and conservation alone do not suffice. For example, the two stores $x,1-x$ with $x'=x(1-x)$ amplify small differences near zero.
+
+\lead{Neon's four-level histories.} Their gaps in fastest units are $(4,16,64)$ and $(4.17,8,66.23)$. From the supplied norm near .00103, the half-sum is at most $\sqrt{12}(.00103)/2<.00179$. Under .001 per-store bounded errors no waiting or common conservative linear probe can guarantee separation. In my reconstruction with the first level initially at equilibrium, the half-sum was .0014194. This certificate does not cover unrestricted gain, arbitrary signed readouts or a genuinely new sensor.
+
+\lead{What falls outside this conclusion.} A part may record the difference internally before the noisy instrument sees it. Such a device can change the observation class. It cannot undo a pair of histories that already have identical accessible states and identical future inputs.
+\stand{This is a pairwise result. A bound on one chosen pair cannot certify accuracy against every possible alternative. A finite set of competing histories may require different times to separate different pairs.}
+
+\page{22 \quad The evidence left in a fading signal}
+\lead{Worked out.} For equal prior probabilities, independent Gaussian noise of standard deviation $s$ per coordinate at times $t_i$, and two completely specified noiseless records differing by vectors $d_i$, the minimum error probability is
+\[
+ P_{\rm err}=\Phi\left(-\frac{\sqrt{\sum_i\|d_i\|^2}}{2s}\right).
+\]
+Project the concatenated observations minus the midpoint onto the normalized difference. Its noise has standard deviation $s$ and its two means are $\pm\|d\|/2$. The equal-covariance likelihood ratio uses that projection. Correlated errors require their own covariance model.
+
+At fixed spacing $h$, one remaining mode of size $A$ and decay rate $\lambda$ supplies total squared separation $A^2/(1-e^{-2\lambda h})$ from now on. Its remaining evidence halves after $\log 2/(2\lambda)$ in continuous time, about .233 ticks at rate 1.485. Unlimited waiting at fixed cadence need not deliver certainty.
+
+\lead{Calculated for the four-level pair.} Use the equilibrium seed $(17,15,13)/45$ in $P,M,Q$ order and measure all 12 stores, $s=.001$. The first look gives 69.64 percent optimal accuracy. Eleven independent repeats of that same instant suffice for 95 percent. At one fastest tick between looks, 52 looks reach 95 percent. At four ticks even unlimited looks reach only about 81.60 percent. The code evaluates the infinite sum by a discrete Lyapunov equation on the zero-total subspace. These numbers assume known candidates, an exact model and independent readout errors.
+
+\lead{Shorter waits can hide a birth too.} For an empty addition $j$ with $k_j=4^{-j}$ and unit total, its entire stock is at most $2 k_j\Delta_j$ after physical wait $\Delta_j$, since inflow is at most $g k_{j-1}$. If $\Delta_j$ grows like $b^j$ with $b<4$, the newest stock vanishes on that scale. Compared with keeping the previous wiring over the same time, the sum-norm effect of rerouting the old outlet is at most $4 k_j\Delta_j$ by contraction. These bounds sum over any tail of such insertions when horizons are aligned.
+
+Even equal clocks cannot guarantee an arbitrarily long diary at fixed bounded precision in one unit-total snapshot. Round each of $3N$ stores down in steps $2e$. With $K=\lfloor1/(2e)\rfloor$ there are at most $\binom{3N+K}{K}$ codes, polynomial in $N$ for fixed $e$. Eventually $2^{N-1}$ binary gap histories outnumber them. Two share a code and their measurement boxes overlap.
+\stand{Neon's slow bracket is consistent with this work. A general memory capacity does not follow from the spacing alone. After a join the previous eigenmode is generally a mixture of new modes, as page 12 shows. A local variance bound does not exclude distant alternatives.}
+
+\page{23 \quad Certificate for the limiting width}
+\lead{Proved after the numerical observation.} The team and Neon reported widths close to .288 ticks. The limiting digits matter here only to make the calculation reproducible. The sealed case uses any nonnegative preparation of the older stocks. With $d$ and the rate $\lambda_N$ of page 8, write
+\[
+ A_n(u)=\prod_{j=2}^{n-1}d(u/4^j),\quad
+ G_n(u)=d(u)d(u/4)A_n(u),\quad
+ W_n(u)=-\frac{\log[(1-u/(2\cdot4^{n-1}))A_n(u)]}{u}.
+\]
+The short note locates the extreme old weights and proves $W_n(\lambda_n)$ increases with $n$. For clarity, the coefficient of $z^j$ in $-\log d(z)$ is $(\alpha^{-j}+\beta^{-j}-2^{-j})/j>0$, where $\alpha,\beta$ are the two positive roots of $f$. Thus division by $u$ preserves monotonicity. The products converge uniformly on $[1.4,1.5]$ by the summable bound on $1-d$ below. Both the limit and the passage from varying $\lambda_n$ to its limit are justified.
+
+\lead{Rational certificate.} Set $n=26$. Write $A=A_\infty$. Since $1-d(z)\le3.1 z$ on the tail, multiplication of the positive factors gives
+\[
+ A_n(u)(1-3.1u\,4^{1-n}/3)\le A(u)\le A_n(u).
+\]
+Call those two rational functions $A_-(u),A_+(u)$. With
+\[
+\begin{array}{cc}
+ l=1.4850074669192,& h=1.4850074669193,\\
+ a=.2885145948241,& b=.2885145948243,
+\end{array}
+\]
+the supplied \texttt{sharp\_width.py} checks the strict inequalities
+\[
+ d(l)d(l/4)A_+(l)<1<d(h)d(h/4)A_-(h),\quad
+ A_+(l)e^{la}<1<A_-(h)e^{hb}.
+\]
+For $0<z<1$ the exponential is bounded below by its degree-24 series and above by adding $z^{25}/[25!(1-z/26)]$. No rounded logarithm enters the check. The first pair brackets the limiting rate because all sufficiently long finite products are below one at $l$ and all are above one at $h$. Monotonicity of $-\log A(u)/u$ and the second pair bracket the limiting width between $a$ and $b$.
+
+\lead{Calculated widths.} At 2, 3, 4, 5, 6 and 7 levels respectively the widths are .137669, .255516, .280506, .286527, .288019 and .288391 ticks. Rounding the limiting value to three decimal places gives .289.
+\stand{This bound refers to the uncertainty from the slow projection alone. Both endpoints of the interval are attainable for that scalar when arbitrary old preparations are admissible. It is not a minimax bound on observers using the entire trace.}
+
+\page{24 \quad Reading the scale from the same record}
+\lead{Proved.} An unknown common positive sensor gain is harmless to the exact sealed-loop calculation. The equilibrium middle in the newest level is $H/K_N$, where
+\[
+ K_N=3\sum_{j=0}^{N-1}4^{-j}=4(1-4^{-N}).
+\]
+Measure the middle without dividing by the initial total. Write the gain into the units of all stocks. On the same grid as page 9 use two filters, one selecting the slow exponential and the other the constant. The latter is
+\[
+ \mathcal P_0=\frac{E_1-e^{-\lambda}}{1-e^{-\lambda}}
+ \prod_j\frac{E_{h_j}-e^{-\beta_j h_j}}{1-e^{-\beta_j h_j}}.
+\]
+The coefficient norm of this filter is bounded by the same 240, by comparing factor by factor to page 9. Put $C_0=\mathcal P_0 M$, $C_\lambda=\mathcal P M$ at the start of observation. Then
+\[
+ H=K_N C_0,\qquad B=-\frac{(w^\mathsf Tv)C_\lambda}{K_N C_0}.
+\]
+Both readings receive the same unknown gain, which cancels. At a bounded error $\epsilon$ in raw sensor units each recovered coefficient has error at most $240\epsilon$. Put $D=240\epsilon$ and $J=(w^\mathsf Tv)/K_N>0$. When $\widehat C_0>D$, use
+\[
+ B_{\min}=\frac{J\max(0,-\widehat C_\lambda-D)}{\widehat C_0+D},
+ \qquad B_{\max}=\frac{J(-\widehat C_\lambda+D)}{\widehat C_0-D}.
+\]
+A nonpositive upper endpoint is inconsistent with this exact finite-age model. A zero lower endpoint removes the upper age guarantee. The norm bounds are conservative.
+
+\lead{Calculated.} The common grid used 5, 16, 64, 236, 944 and 3,290 distinct times from two through seven levels. In \texttt{local\_check.py} the maximum error in $B$ under gain 3.37 was below $10^{-13}$ for these six synthetic records. The generator and the checks share a diagonalization. The separately computed two-stock half-distance for the four-level pair on page 22 is .000995135. Keeping the two poles separate yields the larger .0014194.
+
+\lead{What happens under overlap.} The old weights have a sign and a range even with no waiting between older events. Exact inversion of every mode needs more care. When several levels start empty simultaneously, there may be no observable order between them. The exact peeling result assumes strictly positive waits.
+\stand{An unknown additive baseline contaminates the constant coefficient. Neither cancellation nor the age guarantee covers such an offset. The grid size and timing resolution can grow even when the window and coefficient norms stay bounded.}
+
+\page{25 \quad A challenge chosen after the first look}
+\lead{Proved after the team's question.} Suppose the signal is fixed and the recording is a common Gaussian white-noise observation with known intensity $\sigma$. For deterministic unit filters, readings divided by $\sigma$ have unit noise, with covariance equal to the filters' inner product. Work at infinite duration with $u_x(t)=\sqrt{2x}e^{-xt}$. Two fixed filters $u_p,u_q$, $0<p<q$, form the first look. Keep the original signal. The two numbers alone cannot supply the next reading. Select any $\lambda\in(p,q)$ using only those two readings.
+
+Let $P$ be orthogonal projection on their span. Read the record once more along
+\[
+ h_\lambda=\frac{(I-P)u_\lambda}{\|(I-P)u_\lambda\|}.
+\]
+\lead{Why selection costs no extra false alarms here.} Condition on the first two observations. The entire Gaussian noise process on their orthogonal complement is independent of them. After conditioning, the selected unit direction is fixed. Its noise therefore remains standard normal. This includes a continuously varying choice by continuity of the template family on the open interval.
+
+For $c(x,y)=2\sqrt{xy}/(x+y)$, inversion of the two by two Gram matrix gives
+\[
+ \langle (I-P)u_\lambda,u_x\rangle =
+ c(\lambda,x)\prod_{j\in\{p,q\}}\frac{\lambda-j}{\lambda+j}\frac{x-j}{x+j}.
+\]
+This is nonpositive for $x$ outside the fixed open interval. Hence under \emph{any} positive mixture supported outside the interval, including at the endpoints, the conditional probability of exceeding $\Phi^{-1}(.95)$ is at most .05. Tuning inside a fixed gap is allowed. Looking at many residuals and keeping the largest is a different test.
+
+\lead{A distinct question.} To challenge the claim of \emph{one} rate, represent the first two readings in an orthonormal basis of their span, then append the selected normalized residual. Call the three noise-scaled observations $y$. For each single-rate candidate compute its three noiseless predictions $m(A,x)$ using those same directions. Reject the whole single-rate family only if
+\[
+ \inf_{A\ge0,\ x>0}\|y-m(A,x)\|^2>\chi^2_{3,.95}\simeq7.815.
+\]
+At the true parameters the three residuals are independent standard normals by the same conditioning. The infimum can only reduce the statistic. This gives an unconditional level-.05 test, possibly conservative. Numerical rejection needs a global lower bound, not just a local fit. These two tests have separate error guarantees.
+\stand{If only two numbers survive, the third filter is unavailable. A stored record, a precomputed additional channel or a repeatable new observation is required. Estimating the noise scale, the interval or the onset from unexplored residuals can invalidate the proof.}
+
+\page{26 \quad Earlier work and what remains to check}
+\lead{Literature review.} The search covered linear compartmental systems, transit and residence time, graph growth and network archaeology, switch observability, detection of link failures, source time in diffusion, isostables, biorthogonal exponentials, positive mixtures and super-resolution. The comparisons below are paraphrases. They are based on targeted searches and the accessible papers or abstracts. They cannot establish priority.
+
+\lead{Time from a slow coordinate.} A. Mauroy, I. Mezi\'c and J. Moehlis, \href{https://doi.org/10.1016/j.physd.2013.06.004}{Physica D 261 (2013), 19--30}, use Koopman eigenfunctions and isostables to describe approach to an equilibrium. The logarithm of a decaying eigenfunction as a time coordinate is established mathematics. Our specific question requires bounds on the coordinate at an unknown insertion.
+
+\lead{What age measures.} M. Rasmussen et al., \href{https://doi.org/10.1007/s00285-016-0990-8}{J. Math. Biol., DOI 10.1007/s00285-016-0990-8}, study ages of mass and transit times. S. Navlakha and C. Kingsford, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC3077358/}{Network Archaeology (2011)}, infer earlier network structure from present interactions. Here the final wiring is given and the observations are stocks after the event.
+
+\lead{Recovering a switch.} F. K\"usters and S. Trenn, \href{https://doi.org/10.1016/j.automatica.2017.09.024}{Automatica 87 (2018), 121--127}, characterize switch and switching-time observability. M. A. Rahimian and V. M. Preciado, \href{https://arxiv.org/abs/1408.3164}{arXiv:1408.3164}, detect link failures from jumps in derivatives of observed outputs. These are important precedents for recovering change. Our short note needs no sample during the jump.
+
+\lead{Separating modes.} E. Gross et al., \href{https://doi.org/10.1137/18M1204826}{DOI 10.1137/18M1204826}, and S. Ahmed et al., \href{https://doi.org/10.1137/25M1728636}{DOI 10.1137/25M1728636}, treat identifiability in linear compartmental models. P. Cannarsa, P. Martinez and J. Vancostenoble, \href{https://doi.org/10.3934/dcdss.2020082}{DCDS-S 13 (2020), 1441--1472}, give estimates for biorthogonal families under spectral gap assumptions. The finite shifts here exploit the particular geometric spacing.
+
+\lead{Positive mixtures.} A. Eftekhari, J. Tanner, A. Thompson, B. Toader and H. Tyagi, \href{https://arxiv.org/abs/1804.01490}{Appl. Comput. Harmon. Anal. 50 (2021), 216--280}, give uniqueness results using Chebyshev systems. The short note's three-reading example illustrates this principle.
+
+\lead{Priority remains open.} I found no source giving this fourfold ring's interval, its limiting width and the local filter together. Those are the claims worth comparing next. External review should first check the old-coordinate extrema, the spectral count, the uniform sampling bound and the exact empty-arrival twins.
+\stand{This is a mathematical draft. The AI seats mentioned here are software assistants. No independent human specialist has been contacted. A documented search cannot rule out work under other terminology.}
+\page{27 \quad Why three levels cannot do it from rest}
+\lead{The comparison class.} The first level is at equilibrium, total stock is one, new levels start empty, and every wait is strictly positive. All times are in the newest clock. We compare equal numbers of levels and observe calibrated $(S,M)$ at the newest level. This section and the next complete Theorem 2 of the short note.
+
+\lead{Three levels.} Write $u$ for the time spent with two levels at speeds $(16,4)$, then $t$ with three at $(16,4,1)$. Let $J(u)=2S_2(u)$ be the outlet just before insertion. Let $C$ be the three-level generator, $m=M_3(u,t)$ and
+\[
+ h(t)=e_{M_3}^{\top} e^{Ct}(e_{S_3}-e_{S_1}).
+\]
+Here $e_i$ is a coordinate vector. At insertion the new dynamics differ from the old ones, embedded with two zero coordinates, only by diverting $J$ from $S_1$ to $S_3$. Differentiating first in $t$ and then separately in $u$ gives
+\[
+ m_t-m_u=J(u)h(t),\qquad
+ m(u,t)=\int_0^t J(u+r)h(t-r)\,\dd r.
+\]
+The second identity integrates the first along $u+t$ constant, using $m(u,0)=0$.
+
+\lead{Two sign checks.} Taking resolvents $(zI-C)^{-1}$ and the analogous two-level resolvent gives the Laplace transforms (see \texttt{minimum.py})
+\[
+ \widehat{J'}=\frac{32(z+8)(z+48)}{3D(z)},\qquad \widehat h=\frac{D(z)}{E(z)},
+\]
+\[
+ D=z^3+70z^2+1040z+3840,\qquad
+ E=z^5+\tfrac{147}2 z^4+1302z^3+8238z^2+20496z+16128.
+\]
+Endpoint signs bracket the roots of $D(-x)$ in $(5,6)$, $(13,14)$ and $(51,52)$. Those of $E(-x)$ lie in $(1.4,1.5)$, $(3,4)$, $(4,5)$, $(12,13)$ and $(50,51)$. These exhaust their degrees. In order of increasing decay the residues for $J'$ are all positive and those for $h$ have signs $+,-,+,+,+$ by substitution into numerator over denominator derivative.
+
+Thus $J'>0$ and $J>0$ for $u>0$. Write $\nu$ for the slowest rate of $h$. Then $b(t)=e^{\nu t}h(t)$ starts at zero and tends to a positive constant. From the differential equations $h'(0)=1$ and $h''(0)=-7/2$. Hence $b''(0)=2\nu-7/2<0$. The only negative term of $b''$ decays slowest, so $b''<0$ at all times. A concave function with this finite limit increases strictly. Consequently $h>0$ and $(\log h)''<0$ on $t>0$.
+
+\lead{Global conclusion.} We have $m_u>0$ by integration and $m_t>0$ by subtraction. Since $S_3=m_t+2m$, the determinant of $(S_3,m)$ in $(u,t)$ is
+\[
+ J(hm_{ut}-h'm_u)=Jh^2\,\partial_t(m_u/h)>0.
+\]
+Indeed, each ratio $h(t-r)/h(t)$ in the integral for $m_u/h$ has positive derivative for $0<r<t$ by strict log concavity. The endpoint term is zero. For every $u$, $m$ increases from zero to the same equilibrium. Each fixed-$m$ curve is one graph over $u>0$, and $S_3$ increases along it by the determinant divided by $m_t$. This proves injectivity.
+\stand{The level count, initial split and measurement scale are part of the question. Different choices change the answer.}
+
+\page{28 \quad Two levels and an unknown initial split}
+\lead{Two levels.} Allow any first-level pole fraction $r\in[0,1]$ at insertion. The initial vector is $(r,1-r,0,0)$ with rates $(4,1)$. Put $m=M_2(r,t)$ and $a=m_r$. Direct inversion as on the previous page gives
+\[
+ d_2(z)=z^3+\tfrac{35}2z^2+65z+60,\quad
+ \widehat a(z)=2/d_2(z),\qquad m_t=8a+r a'.
+\]
+Indeed $\widehat{m_t}=(8+rz)\widehat a$ and $a(0)=0$. The three decay rates $\alpha<\beta<\gamma$ lie in $(1,2),(3,4),(12,13)$ by endpoint signs. Hence $a$ is twice the convolution of their three exponentials on the positive half-line. It is positive and $e^{\alpha t}a(t)$ is a positive constant times $\int_0^t g(s)\,\dd s$ for
+\[
+ g(s)=e^{-(\beta-\alpha)s}(1-e^{-(\gamma-\beta)s}).
+\]
+In particular $a'>-\alpha a$ and $m_t>0$. Also $(\log g)''<0$. The derivative of
+\[
+ \frac{\int_0^t g(s)\,\dd s}{g(t)}
+ =\int_0^t\frac{g(t-s)}{g(t)}\,\dd s
+\]
+is strictly positive by the same ratio argument. Taking the reciprocal gives $(\log a)''<0$. The determinant of $(S_2,m)$ in $(r,t)$ is
+\[
+ (a'+2a)m_t-a(m_{tt}+2m_t)=r(a'^2-aa'').
+\]
+It is positive for $r>0$. At fixed $m$, $S_2$ increases strictly on $[0,1]$ by continuity at zero and the graph argument on page 28. Thus even an unknown initial split cannot produce two-level twins.
+
+\lead{Three levels if the seed is free.} Start with an arbitrary interior $r$ and run levels $(16,4)$ for $u$ before appending the last one. Then the incoming flow and its right derivative just after insertion are
+\[
+ J=2S_2=16ru+O(u^2),\qquad J_1=16r+O(u).
+\]
+The determinant in $(r,u)$ is $-256r+O(u)$ by analyticity. The expansion on page 3 of the short note, now for $(S_3,M_3)$, multiplies it by $-t^4/12+O(t^5)$. At sufficiently small positive waits the implicit function theorem therefore allows different newest ages at a fixed snapshot. This uses different possible initial preparations.
+
+\lead{Numerical check, fixed equilibrium.} With four levels, \texttt{empty\_twins.py} refines the team's second triple at 65 decimal digits. The two slopes of $S_4$ are approximately $.61104727$ and $.61131354$. After $.01$ tick the $M_4$ difference is about $1.2355\times10^{-8}$. The analytic existence result is independent of this numerical root.
+\stand{The local observation is the aggregate pole stock and middle stock. The argument does not identify the individual pole split. The number of levels is known.}
+
+\page{29 \quad What the comparison papers actually recover}
+\lead{Search scope.} The following comparisons use the model definitions and results in the papers, with a separate historical analogy below. We found no direct match for the local interval following an empty addition in this family. Related work already permits several features of our problem, including changes of state dimension.
+
+\lead{Orders of arrival.} G. T. Cantwell, G. St-Onge and J.-G. Young, \href{https://arxiv.org/abs/1910.04788}{Inference for growing trees}, derive and sample histories conditional on an observed tree under specified growth rules. J. K. Sreedharan, A. Magner, A. Grama and W. Szpankowski, \href{https://doi.org/10.1038/s41598-019-38912-0}{Inferring Temporal Information from a Snapshot of a Dynamic Network}, Scientific Reports (2019), evaluate partial orders of vertex arrivals. These studies use the graph itself as evidence. Our wiring and addition order are given. Timing is encoded in the stock vector left by the transient.
+
+\lead{Changing dynamics.} E. De Santis, M. D. Di Benedetto and G. Pola, \href{https://arxiv.org/abs/0802.4045}{Observability and Detectability of Linear Switching Systems: A Structural Approach}, give mode-dependent continuous state dimensions and linear resets in their system definition. Appending empty coordinates fits that description. Their analysis concerns hybrid state reconstruction with a suitable input. A. Tanwani, H. Shim and D. Liberzon, \href{https://liberzon.csl.illinois.edu/research/switched-observer-tac.pdf}{Observability for Switched Linear Systems: Characterization and Observer Design}, IEEE Transactions on Automatic Control 58 (2013), consider a known, fixed switching signal and allow state jumps. In our main interval the change predates the observed trace and its time is unknown.
+
+\lead{Parameters and ages.} N. Meshkat and A. Shiu, \href{https://arxiv.org/abs/2507.04496}{Structural Identifiability of Compartmental Models: Recent Progress and Future Directions}, survey which parameters can be recovered from ideal input-output data, including identifiable functions and reparametrizations. Our main bound takes the rates as given. M. Rasmussen et al., \href{https://arxiv.org/abs/1603.02497}{Transit times and mean ages for nonautonomous and autonomous compartmental systems}, derive dynamics for the ages of material and its passage through compartments. The newest compartment here is itself the object being dated.
+
+\lead{Historical analogy only.} L. R. Stieff and T. W. Stern, \href{https://doi.org/10.1016/0016-7037(61)90116-8}{Graphic and algebraic solutions of the discordant lead-uranium age problem} (1961), discuss discordance between isotopic ages. The \href{https://www.usgs.gov/publications/graphic-and-algebraic-solutions-discordant-lead-uranium-age-problem}{USGS record} illustrates the comparison of different clocks. We use it only as an analogy. No geochronological result enters our proof.
+
+\lead{The claim to review.} The proposed contribution is a level-independent bound on the date of a missed change from one local mode, with an explicit sharp limit and a precise distinction between one snapshot and one timed trace. The cancellations, positive transport, eigenmode decay and inverse-function tools have established histories.
+\stand{The search was targeted, not exhaustive. References here are paraphrased. The project has not had outside specialist review. No inference about priority follows.}
+\end{document}

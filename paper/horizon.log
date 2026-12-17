@@ -1,0 +1,15 @@
+ratio 0.001 empty/stocked (age,S,M) [2.00981413e-03 8.36972046e-04 8.36972046e-07 1.00108288e-03
+ 2.00031832e-01 2.00031832e-04] age ratio 2.007640091828822 S half-gap 0.09959742986723628 safe error 0.004209783084436464
+ratio 0.01 empty/stocked (age,S,M) [2.09093904e-02 9.51659110e-03 9.51659110e-05 1.01163482e-02
+ 2.00518378e-01 2.00518378e-03] age ratio 2.066891138712206 S half-gap 0.09550089355735468 safe error 0.0033995192325615505
+ratio 0.05 empty/stocked (age,S,M) [0.11588584 0.06698845 0.00334942 0.05384503 0.20698293 0.01034915] age ratio 2.152210583478161 S half-gap 0.06999724183285286 safe error 0.0
+ratio 0.2 empty/stocked (age,S,M) [0.52421967 0.3001886  0.06003772 0.32912173 0.30058175 0.06011635] age ratio 1.5927835256773524 S half-gap 0.0001965750714413017 safe error 0.0
+ratio 0.49 empty/stocked (age,S,M) [2.95194916 0.49700145 0.24353071 2.77565384 0.49699527 0.24352768] age ratio 1.063514880293657 S half-gap 3.0885343855757696e-06 safe error 0.0
+preload,eps,last crossing,no later than 0 0.01 2.1970389 2.2238857
+preload,eps,last crossing,no later than 0 0.001 3.7613827 3.7623713
+preload,eps,last crossing,no later than 0 0.0001 5.3133734 5.3134097
+preload,eps,last crossing,no later than 0 1e-05 6.8649088 6.8649101
+preload,eps,last crossing,no later than 0.2 0.01 2.0187473 2.0510308
+preload,eps,last crossing,no later than 0.2 0.001 3.5855153 3.5867064
+preload,eps,last crossing,no later than 0.2 0.0001 5.137601 5.1376448
+preload,eps,last crossing,no later than 0.2 1e-05 6.68914 6.6891416

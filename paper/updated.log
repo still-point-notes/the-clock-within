@@ -1,0 +1,7 @@
+10 2.17339e-73 6
+20 2.17339e-73 13
+30 9.92565e-57 20
+40 9.92565e-57 26
+50 9.92565e-57 33
+60 1.76639e-56 40
+{"seed": 47351, "failures": [[1, "AssertionError()"], [2, "AssertionError()"], [4, "AssertionError()"], [5, "AssertionError()"], [7, "AssertionError()"], [8, "AssertionError()"], [10, "AssertionError()"], [11, "AssertionError()"], [13, "AssertionError()"], [14, "AssertionError()"], [16, "AssertionError()"], [17, "AssertionError()"], [19, "AssertionError()"], [20, "AssertionError()"], [22, "AssertionError()"], [23, "AssertionError()"], [25, "AssertionError()"], [26, "AssertionError()"], [28, "AssertionError()"], [29, "AssertionError()"], [31, "AssertionError()"], [32, "AssertionError()"], [34, "AssertionError()"], [35, "AssertionError()"], [37, "AssertionError()"], [38, "AssertionError()"], [40, "AssertionError()"], [41, "AssertionError()"], [43, "AssertionError()"], [44, "AssertionError()"], [46, "AssertionError()"], [47, "AssertionError()"], [49, "AssertionError()"], [50, "AssertionError()"], [52, "AssertionError()"], [53, "AssertionError()"], [55, "AssertionError()"], [56, "AssertionError()"], [58, "AssertionError()"], [59, "AssertionError()"]], "worst_returned_error": "1.76639235e-56"}

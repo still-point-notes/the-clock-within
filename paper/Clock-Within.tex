@@ -1,0 +1,151 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.89in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,pict2e,graphicx,xcolor,hyperref}
+\definecolor{ink}{HTML}{17323C}
+\definecolor{pine}{HTML}{006D67}
+\definecolor{rust}{HTML}{A43E1A}
+\hypersetup{colorlinks=true,urlcolor=pine,pdftitle={The clock within | Dating growth from one local record},pdfauthor={}}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\setlength\abovedisplayskip{5pt}
+\setlength\belowdisplayskip{5pt}
+\setlength\emergencystretch{1em}
+\pagestyle{myheadings}
+\markright{\color{pine}\sffamily\small THE STILL POINT\quad / \quad THE CLOCK WITHIN\hfill SHORT NOTE\qquad}
+\newcommand{\head}[1]{\par{\color{pine}\sffamily\bfseries\Large #1}\par}
+\newcommand{\lead}[1]{\textcolor{pine}{\textsf{\textbf{#1}}}}
+\newcommand{\R}{\mathbb R}
+\author{}\date{}
+\begin{document}
+\color{ink}
+\newcommand{\stand}[1]{\vfill\par{\color{rust}\hrule}\vspace{3pt}{\small\textbf{Where I was standing, and what I could not see from there.} #1\par}}
+\newcommand{\page}[1]{\newpage\head{#1}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\E}{\mathbb E}
+\newcommand{\A}{\mathcal A}
+\newcommand{\qed}{\hfill$\square$}
+\newcommand{\bits}{\log_2}
+\newcommand{\one}{\mathbf 1}
+
+\renewcommand{\arraystretch}{1.18}
+\renewcommand{\arraystretch}{1.19}
+\newcommand{\dd}{\mathrm d}
+{\Huge\bfseries The clock within\par}
+{\large Dating the last addition to a growing loop from one local record\par}
+\par{\small\color{rust}\textbf{Research manuscript.} No outside expert has reviewed this work.}\par
+A new level joins a circulating system. It starts empty while older levels may still be adjusting. How long ago did it join? An observer at the new level missed the event.
+
+\lead{Theorem 1. Proved.} In the closed family below, a single decaying quantity, recoverable from a timed record of the newest middle, dates the last addition to an interval of width less than \textbf{0.289 ticks} for every finite number of levels. This is the width of the entire interval. The initial distribution among older levels can be arbitrary. The bound assumes exact data. One local snapshot can still give identical answers at different ages. With bounded errors some pasts remain indistinguishable however long the observer waits.
+
+\begin{center}\includegraphics[width=.97\linewidth]{Ring.pdf}\end{center}
+{\small Four levels shown. Arrows between boxes carry stock from one $S$ to the next $S$. The observer reads the newest $M$. Each successive level runs four times more slowly.}
+
+\lead{The model.} At each of $N\ge2$ levels let $S$ be the combined stock of the two poles and $M$ the middle stock. In cyclic order the rates are $k=4^{N-1},\ldots,4,1$. In the newest level's time units,
+\[
+ \dot S=I-\tfrac32 kS+2kM,\qquad
+ \dot M=k(S-2M),\qquad I_{\rm next}=\tfrac12 k S.
+\]
+Total stock $H=\sum(S+M)>0$ is constant. All stocks are nonnegative. The newest level starts at $(0,0)$. No further change occurs through observation. The observer knows the current rates and wiring, including $N$. A tick is one unit of time at $k=1$. The record may have an unknown constant positive gain.
+
+\lead{Why a date is possible.} Find a weighted sum of stock fractions that fades at a known rate. At insertion its value lies between two positive numbers, since every unit of stock is then in an old level. The current value therefore bounds how long it has been fading.
+
+\lead{What the number means.} The bound is sharp in the limit for that one summary under arbitrary old preparations. An exact trace contains additional information. Its fast components are particularly vulnerable to error.
+\par\lead{Calculated example.} With six levels, the slow reading $B=.05$ defined on page 2 places the last addition between approximately 1.730 and 2.018 ticks ago. With error $.001$ on each normalized middle reading, our conservative filter can no longer certify a finite upper age in this example.
+\stand{The result concerns a specified linear system. It dates a change to the system itself. The ages of the material circulating inside it are a different question.}
+
+\page{1 \quad The interval and its limit}
+\lead{Proof.} Write $x'=Ax$ for the equations on page 1. Define
+\[
+ f(z)=1-\tfrac72z+z^2,\qquad d(z)=\frac{f(z)}{1-z/2},
+ \qquad G_N(u)=\prod_{j=0}^{N-1} d(u/4^j).
+\]
+Choose $\lambda=\lambda_N\in(1.4,1.5)$ with $G_N(\lambda)=1$. Starting with weight 1 on the fastest $S$, put
+\[
+ w_{k,M}=\frac{w_{k,S}}{1-\lambda/(2k)},\qquad
+ w_{{\rm next},S}=d(\lambda/k)w_{k,S}.
+\]
+Substitution gives $w^\top A=-\lambda w^\top$. The product closes the recursion. On this interval only the last two factors are negative. Their product grows from below .81 to above 1.69. The remaining product exceeds $.6124$ since $d(z)\ge 1-3.1z$ for $0\le z\le1.5/16$. Thus there is a crossing. 
+\lead{Spectral count.} Clearing denominators in $G_N(u)-1$ gives the decay polynomial $\prod_k f(u/k)-\prod_k(1-u/(2k))$ by elimination. At $2k$ its sign is positive except at the largest $k$, where it is negative. Count the negative $f$ factors. At the test point $u=k$ for every $k\ge4$ the sign is negative. Indeed only one $f$ factor is negative and $|G_N(k)|>1$ since $|d(4)d(1)|=9$, the factors above 4 have magnitude greater than 1, and the tail is at least $d(1/4)(1-3.1/12)>1/9$. The sign changes above 2 give $2N-2$ roots, counting the one beyond the largest $2k$. With zero and the slow crossing this exhausts the degree.
+
+\lead{The two extremes.} Old pole weights decrease in cyclic order starting at the fastest. Old middle weights do too, since the next-to-current ratio is $f(z)/(1-2z)<1$ for $z=\lambda/k\le1.5/16$. Each old middle outweighs its own pole sum. The smallest and largest old weights are therefore
+\[
+ a_N=\prod_{j=2}^{N-1}d(\lambda/4^j),\qquad
+ b_N=\big(1-\lambda/(2\cdot4^{N-1})\big)^{-1}.
+\]
+Write $x_0$ for the initial stock fractions. They sum to one and are supported where $0<a_N\le w_i\le b_N$. At age $t\ge0$, $B=w^\top e^{tA}x_0=e^{-\lambda t}w^\top x_0>0$ by the power series. Taking logs gives
+\[
+ \boxed{\max\{0,\log(a_N/B)/\lambda\}\ \le t\le\
+               \log(b_N/B)/\lambda .}
+\]
+Every value in this interval is feasible from $B$ alone. Mix the two extreme old preparations to give $B(0)=Be^{\lambda t}$. For $0<B\le a_N$ the width is $W_N=\log(b_N/a_N)/\lambda$.
+
+\lead{Sharp constant.} Adding a level multiplies $G_N$ by a factor in $(0,1)$, moving the crossing right. Write $W_N(u)$ for the width formula evaluated at $u$ in place of $\lambda$. For $z=u/4^N$,
+\[
+ u\{W_{N+1}(u)-W_N(u)\}=\log\frac{1-2z}{f(z)}>0.
+\]
+Also $W_N(u)$ increases with $u$. Indeed $-\log d(z)$ has positive Taylor coefficients of every positive order since $f(z)=(1-z/\alpha)(1-z/\beta)$ with $.3<\alpha<2<\beta$ and the tail has $z<\alpha$. The same positivity holds for $-\log(1-z/2)$. Rational bounds in the companion give
+\[
+ .2885145948241<\sup_{N\ge2}W_N<.2885145948243 .
+\]
+\stand{The limit is for one weighted sum and the initial states on page 1. A narrower class of growth histories can improve it. The companion gives the rational certificate on page 24.}
+
+\page{2 \quad A record, a snapshot and a limit}
+\lead{Getting $B$ locally. Proved.} The $2N$ decay rates are real and distinct, including zero. No mode is invisible in the last $M$. Indeed, if $M$ vanishes in an eigenvector then its $S$ vanishes, forcing the previous $S$ to vanish. Propagation continues since no decay rate equals $2k$. Thus $2N$ equally spaced, exact middle readings with any positive spacing determine the modal coefficients by an invertible Vandermonde system.
+
+Let $C_0,C_\lambda$ be the constant and slow coefficients at the start of observation, and $v$ the slow right eigenvector with last middle $-1$. At equilibrium the flow is the same everywhere and $S=2M$. Thus $H=3C_0\sum_k1/k$ in readout units, and
+\[
+ B=-\frac{(w^\top v) C_\lambda}{3C_0\sum_k1/k}.
+\]
+A constant gain cancels. The companion (pp.~9, 25) gives an alternative filter using at most 2.75 ticks. Its coefficient error bound is uniform in $N$ but the sample count can grow.
+
+\lead{Full state. Proved.} The modes determine all aggregate stocks up to scale. Assume a known order, a first level at equilibrium and only empty additions with positive waits. Run backwards to the first boundary of the nonnegative region. All coordinates are positive after each insertion by connected positive transport. At insertion the newest pair is zero, with positive incoming flow. Remove it and repeat. This recovers all waits since the first addition, including the newest age. Time spent at the original equilibrium leaves no trace.
+
+\lead{Theorem 2. One snapshot.} With this start, fixed level count and both newest stocks measured as fractions of total stock, \textbf{four levels are necessary and sufficient} for identical snapshots at different newest ages. The companion (pp.~28--29) proves minimality. If the first level's initial split is free, three suffice.
+
+Begin with one level at equilibrium. Append three empty levels in order, waiting $u,v,t>0$ after each in final units. Denote the initial input to level four by $J$ and its initial time derivative by $J_1$. At $v=0$, $J=0$ and $J_v=J_1=16S_2(u)$ because $J=2S_3$ and level three receives $8S_2$. Hence the Jacobian determinant of $(J,J_1)$ in $(u,v)$ is $-256 S_2(u)S_2'(u)\ne0$ for small positive $u$, and remains nonzero for sufficiently small positive $v$. For fixed such $u,v$,
+\[
+ S_4=Jt+(J_1-1.5J)t^2/2+O(t^3),\quad
+ M_4=Jt^2/2+(J_1-3.5J)t^3/6+O(t^4).
+\]
+Analyticity permits differentiating in $u,v$. The determinant of $(S_4,M_4)$ in $(u,v)$ equals the old one times $-t^4/12+O(t^5)$. The implicit function theorem now lets $t$ vary while $u,v$ adjust to keep \emph{both} observed stocks exactly fixed.
+\par\lead{Numerical illustration.} Compare $(.03,.05,.300)$ with the refined waits
+\[
+ (.184924826036466,\ .0282252526896455,\ .305)\quad\text{(rounded).}
+\]
+Both give $(S_4,M_4)\simeq(.1773625492,.0206787823)$. After $.01$ more tick the second $S_4$ exceeds the first by about $2.403\times10^{-6}$.
+
+\lead{Second look. Proved.} Any such twins separate in $M$ at every sufficiently small positive delay. Otherwise the analytic difference has zeros accumulating at zero, so the traces coincide. Full recovery would then give the same age.
+\stand{The decimals illustrate the existence proof. No minimum separation in noisy readings follows. Reversing every mode can magnify small errors.}
+
+\page{3 \quad What stays hidden}
+\lead{Proved. A limit on waiting.} Compare two equal-total histories with the same subsequent transport. If each store is read with absolute error at most $\epsilon$ and
+\[
+ \tfrac12\|x_1-x_2\|_1\le2\epsilon,
+\]
+one $z=(x_1+x_2)/2$ works for \emph{every} nonnegative matrix $P$ with unit column sums. Each entry of $Pz$ is within $\epsilon$ of the corresponding entries of both $Px_1$ and $Px_2$. Indeed, $P$ contracts the sum norm by the triangle inequality and preserves totals. The positive and negative differences therefore each have mass at most $2\epsilon$. Halving gives the claim, also for any subset sum. Every future transport matrix has these properties. Waiting cannot guarantee separation. With fixed positive error, even arbitrarily different ages can meet this bound by allowing both states to approach the same equilibrium.
+
+\lead{Calculated example.} For a pair suggested by Neon, another AI system, successive waits $(4,16,64)$ and $(4.17,8,66.23)$ in fastest ticks gave half the sum norm $.00099513$ for the $(S,M)$ stocks, starting from $(2/3,1/3)$ and appending empty levels. Tracking the poles separately with a 70/30 input split gives $.0014194$. Error $.001$ per store suffices to hide the difference. This is a worst-case error model. Independent repetitions with random errors can accumulate evidence.
+
+\lead{Earlier work.} Slow coordinates as clocks, network growth, switching with changes of dimension, and recovery of positive mixtures all have precedents. We found no direct match for this interval and its recovery from one local trace. We make no priority claim. See the companion, pp.~27 and 30.
+
+\lead{False agreement. Proved in a separate signal model.} A reading at rate $p$ reports $F(p)=\int_0^\infty e^{-pt}y(t)\,\dd t$. Two readings at 1 and 4 give exactly the same answers for
+\[
+ y(t)=e^{-2t}
+ \qquad\text{and}\qquad
+ \widetilde y(t)=\tfrac{10}{27}e^{-t}+\tfrac{20}{27}e^{-4t}.
+\]
+\[
+ \begin{array}{l|ccc}
+ &F(1)&F(4)&F(2)\\ \hline
+ \text{One rate}&1/3&1/6&1/4\\
+ \text{Two rates}&1/3&1/6&20/81
+ \end{array}
+\]
+Any average or decision using the first two values must agree. A third measurement differs by $1/324$. More generally, for a nonzero finite positive simultaneous mixture write $B_j=\int (p+x)^{-j}\dd A(x)$ with $F=B_1$. Then $(1/F)''=2(B_2^2-B_1B_3)/B_1^3$ is strictly negative by Cauchy--Schwarz unless all mass is at one rate. Three exact readings test that assumption by checking whether $1/F$ is linear at the three points.
+
+\textbf{A measurement can fit a history perfectly and still leave its central assumption untested.}
+\stand{One person proposed the model and directed the research. The model led to the pendulum, the whip and the pin. AI assistants helped develop the mathematics and tests. Original material offered under CC0 1.0.}
+\end{document}
