@@ -24,13 +24,14 @@ In the model studied here, yes, within limits:
 |---|---|
 | Two close states with equal totals stay within the reading error of one shared midpoint state (paper, page 4) | **Checked in Lean**, for any flow that moves stock without creating or losing any. That the loop is such a flow is proved on paper |
 | The age interval follows from a fading weighted sum (paper, page 2) | **Checked in Lean**, with that sum and its bounds given as assumptions |
-| The loop has such a sum, with a width below 0.289 at every size | Proved on paper |
+| The numbers behind the width: at every size there is a decay rate that closes the loop's product, and the paper's formula gives a width below 0.289 | **Checked in Lean** |
+| The loop's equations lead to that product and formula, which makes 0.289 a bound on the age | Proved on paper |
 | The newest middle's record is enough to find it | Proved on paper |
 | Identical snapshots from different histories | Proved on paper, with a rounded numerical example |
 | Four levels are the fewest for that, starting from rest | Proved on paper |
 | The worked examples and noise tests | Run only |
 
-Lean has **not** checked the whole paper. The [Lean statements](paper/Lean/Challenge.lean) and [proofs](paper/Lean/Solution.lean) are short. This repository rebuilds them on every push.
+Lean has **not** checked the whole paper. The [Lean statements](paper/Lean/Challenge.lean) and [proofs](paper/Lean/Solution.lean) are short. The width bound has its own [statement](width/WidthChallenge.lean) and [proof](width/WidthSolution.lean). This repository rebuilds all of them on every push.
 
 ## Credit and license
 

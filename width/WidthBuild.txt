@@ -1,0 +1,76 @@
+The Clock Within | Part A | Fresh directory, direct Lean with cached Mathlib and dependencies on LEAN_PATH
+$ lean --version
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+[exit 0]
+Mathlib source archive: mathlib4-4.19.0 c44e0c8ee63ca166450922a373c7409c5d26b00b
+Mathlib toolchain: leanprover/lean4:v4.19.0
+Challenge.lean matches the supplied archive byte for byte.
+Solution.lean matches the supplied archive byte for byte.
+No proof placeholders, native_decide or axiom declarations in the two new sources.
+Local .olean files before compilation: 0
+$ sha256sum Challenge.lean Solution.lean WidthChallenge.lean WidthSolution.lean
+c1b381362534c48cf0111dedb1fbf0a2a447d7aef83bf5938fdbf9af04db728c  Challenge.lean
+f0c7b95318dbad607e48bff9086fe669d71762dac282527202945dfef3fbcfd9  Solution.lean
+c3e5ccf9fe4f873e233925a651b5db724c71817769fecaf968483f758213c8ec  WidthChallenge.lean
+146d9cc7357c368d83382203cc6d95c6275e6be7ed073118011d83f4318d25af  WidthSolution.lean
+[exit 0]
+$ lean -o Challenge.olean Challenge.lean
+[exit 0]
+$ lean -o Solution.olean Solution.lean
+'ClockWithin.lost_pasts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockWithin.decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockWithin.dating' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ lean -o WidthChallenge.olean WidthChallenge.lean
+[exit 0]
+$ lean -o WidthSolution.olean WidthSolution.lean
+'ClockWithin.Width.root_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockWithin.Width.uniform_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockWithin.Width.root_with_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+Additional checks in a separate Lean process
+$ cat Audit.lean
+import WidthSolution
+open ClockWithin.Width
+#print RootExists
+#print UniformWidth
+#print RootWithWidth
+#print axioms a_two
+#print axioms G_split
+
+-- Check the requested conclusion with the rational constants written out.
+example (N : ℕ) (hN : 2 ≤ N) :
+    ∃ u : ℝ, 7/5 < u ∧ u < 149/100 ∧
+    (∏ j ∈ Finset.range N, d (u / 4^j)) = 1 ∧
+    0 < a N u ∧ 0 < b N u ∧ Real.log (b N u / a N u) / u < 289/1000 :=
+  root_with_width N hN
+
+-- With two levels the tail is empty and the upper weight is 1 / (1 - u/8).
+theorem two_level_test :
+    ∃ u : ℝ, 7/5 < u ∧ u < 149/100 ∧ d u * d (u/4) = 1 ∧
+      Real.log ((1 - u/8)⁻¹) / u < 289/1000 := by
+  obtain ⟨u, hl, hh, he, _, _, hw⟩ := root_with_width 2 le_rfl
+  rw [G_split le_rfl, a_two, mul_one] at he
+  rw [a_two, div_one, b, show z u (2 - 1) / 2 = u / 8 by norm_num [z]; ring] at hw
+  exact ⟨u, hl, hh, he, hw⟩
+#print axioms two_level_test
+[exit 0]
+$ lean Audit.lean
+def ClockWithin.Width.RootExists : Prop :=
+∀ (N : ℕ), 2 ≤ N → ∃ u, L < u ∧ u < U ∧ G N u = 1
+def ClockWithin.Width.UniformWidth : Prop :=
+∀ (N : ℕ),
+  2 ≤ N →
+    ∀ (u : ℝ),
+      0 < u → u ≤ U → 0 < ClockWithin.Width.a N u ∧ 0 < b N u ∧ Real.log (b N u / ClockWithin.Width.a N u) / u < c
+def ClockWithin.Width.RootWithWidth : Prop :=
+∀ (N : ℕ),
+  2 ≤ N →
+    ∃ u,
+      L < u ∧
+        u < U ∧ G N u = 1 ∧ 0 < ClockWithin.Width.a N u ∧ 0 < b N u ∧ Real.log (b N u / ClockWithin.Width.a N u) / u < c
+'ClockWithin.Width.a_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockWithin.Width.G_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'two_level_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+All four project modules and the additional checks passed.

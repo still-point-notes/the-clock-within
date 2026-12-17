@@ -26,3 +26,15 @@ jobs:
           if grep -nE "\b(sorry|admit|native_decide|axiom)\b" Challenge.lean Solution.lean; then exit 1; fi
           lake env lean Solution.lean | tee axioms.txt
           test "$(grep -c "depends on axioms: \[propext, Classical.choice, Quot.sound\]" axioms.txt)" -eq 3
+      - name: Build the width bound
+        working-directory: width
+        run: |
+          lake update
+          lake exe cache get
+          lake build --wfail WidthChallenge WidthSolution
+      - name: Refuse placeholders and added axioms in the width bound
+        working-directory: width
+        run: |
+          if grep -nE "\b(sorry|admit|native_decide|axiom)\b" WidthChallenge.lean WidthSolution.lean; then exit 1; fi
+          lake env lean WidthSolution.lean | tee axioms.txt
+          test "$(grep -c "depends on axioms: \[propext, Classical.choice, Quot.sound\]" axioms.txt)" -eq 3
